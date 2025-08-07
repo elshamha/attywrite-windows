@@ -1,0 +1,4 @@
+*.zip filter=lfs diff=lfs merge=lfs -text
+*.tar.gz filter=lfs diff=lfs merge=lfs -text
+anthoscli filter=lfs diff=lfs merge=lfs -text
+gcloud.json filter=lfs diff=lfs merge=lfs -text

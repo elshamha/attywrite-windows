@@ -1,55 +1,134 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { SafeAreaView, View, Text, StyleSheet, StatusBar, ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { RichEditor, RichToolbar, actions } from 'react-native-pell-rich-editor';
+import { Picker } from '@react-native-picker/picker';
+import * as React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import DashboardScreen from './DashboardScreen';
+import ProfileScreen from './ProfileScreen';
 
-import React, { useState, useEffect } from 'react';
-import { SafeAreaView, View, Text, StyleSheet, StatusBar, ScrollView, TouchableOpacity } from 'react-native';
+const Tab = createBottomTabNavigator();
 
 export default function App() {
-	// Example stats, replace with API data later
-	const [stats, setStats] = useState({ wordCount: 12000, streak: 5, progress: 60 });
+	const richText = useRef();
+	const [editorContent, setEditorContent] = useState('');
+	const [saving, setSaving] = useState(false);
+	const [loading, setLoading] = useState(false);
+	const [documents, setDocuments] = useState([]);
+	const [chapters, setChapters] = useState([]);
+	const [selectedType, setSelectedType] = useState('document');
+	const [selectedId, setSelectedId] = useState(null);
+
+	// Fetch documents and chapters on mount
+	useEffect(() => {
+		fetch('http://127.0.0.1:8000/api/documents/')
+			.then(res => res.json())
+			.then(data => setDocuments(data));
+		fetch('http://127.0.0.1:8000/api/chapters/')
+			.then(res => res.json())
+			.then(data => setChapters(data));
+	}, []);
+
+	// Load content when selection changes
+	useEffect(() => {
+		if (!selectedId) return;
+		setLoading(true);
+		const url = selectedType === 'document'
+			? `http://127.0.0.1:8000/api/documents/${selectedId}/`
+			: `http://127.0.0.1:8000/api/chapters/${selectedId}/`;
+		fetch(url)
+			.then(res => res.json())
+			.then(data => {
+				setEditorContent(data.content || '');
+				setLoading(false);
+				if (richText.current) richText.current.setContentHTML(data.content || '');
+			})
+			.catch(() => setLoading(false));
+	}, [selectedType, selectedId]);
+
+	// Save handler
+	const saveContent = async () => {
+		if (!selectedId) return;
+		setSaving(true);
+		const payload = {
+			content: editorContent,
+			title: '',
+		};
+		if (selectedType === 'document') payload.document_id = selectedId;
+		else payload.chapter_id = selectedId;
+		await fetch('http://127.0.0.1:8000/api/auto_save/', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify(payload),
+		});
+		setSaving(false);
+		alert('Content saved!');
+	};
 
 	return (
-		<SafeAreaView style={styles.container}>
-			<StatusBar barStyle="dark-content" />
-			<ScrollView contentContainerStyle={styles.scrollContent}>
-				<View style={styles.header}>
-					<Text style={styles.title}>Atticus Writer Dashboard</Text>
-				</View>
-
-				<View style={styles.section}>
-					<Text style={styles.sectionTitle}>My Writing Projects</Text>
-					<TouchableOpacity style={styles.button}>
-						<Text style={styles.buttonText}>Start New Project</Text>
-					</TouchableOpacity>
-					<TouchableOpacity style={styles.button}>
-						<Text style={styles.buttonText}>View All Projects</Text>
-					</TouchableOpacity>
-				</View>
-
-				<View style={styles.section}>
-					<Text style={styles.sectionTitle}>My Library</Text>
-					<TouchableOpacity style={styles.button}>
-						<Text style={styles.buttonText}>Browse Library</Text>
-					</TouchableOpacity>
-				</View>
-
-				<View style={styles.section}>
-					<Text style={styles.sectionTitle}>Writing Stats</Text>
-					<View style={styles.statsRow}>
-						<View style={styles.statsItem}>
-							<Text style={styles.statsLabel}>Word Count</Text>
-							<Text style={styles.statsValue}>{stats.wordCount}</Text>
-						</View>
-						<View style={styles.statsItem}>
-							<Text style={styles.statsLabel}>Streak</Text>
-							<Text style={styles.statsValue}>{stats.streak} days</Text>
-						</View>
-						<View style={styles.statsItem}>
-							<Text style={styles.statsLabel}>Goal Progress</Text>
-							<Text style={styles.statsValue}>{stats.progress}%</Text>
-						</View>
-					</View>
-				</View>
-			</ScrollView>
-		</SafeAreaView>
+		<NavigationContainer>
+			<Tab.Navigator>
+				<Tab.Screen name="Dashboard">
+					{() => (
+						<SafeAreaView style={styles.container}>
+							<StatusBar barStyle="dark-content" />
+							<ScrollView contentContainerStyle={styles.scrollContent}>
+								<View style={styles.header}>
+									<Text style={styles.title}>Writer's Web Dream</Text>
+								</View>
+								<View style={styles.section}>
+									<Text style={styles.sectionTitle}>Select Type</Text>
+									<Picker
+										selectedValue={selectedType}
+										style={styles.picker}
+										onValueChange={setSelectedType}
+									>
+										<Picker.Item label="Document" value="document" />
+										<Picker.Item label="Chapter" value="chapter" />
+									</Picker>
+									<Text style={styles.sectionTitle}>Select {selectedType === 'document' ? 'Document' : 'Chapter'}</Text>
+									<Picker
+										selectedValue={selectedId}
+										style={styles.picker}
+										onValueChange={setSelectedId}
+									>
+										{(selectedType === 'document' ? documents : chapters).map(item => (
+											<Picker.Item key={item.id} label={item.title || `Untitled ${selectedType}`} value={item.id} />
+										))}
+									</Picker>
+								</View>
+								<View style={styles.section}>
+									<Text style={styles.sectionTitle}>Rich Text Editor</Text>
+									{loading ? (
+										<ActivityIndicator size="large" color="#4F8EF7" />
+									) : (
+										<>
+											<RichEditor
+												ref={richText}
+												style={styles.richEditor}
+												placeholder="Start writing here..."
+												initialContentHTML={editorContent}
+												onChange={setEditorContent}
+											/>
+											<RichToolbar
+												editor={richText}
+												actions={[actions.setBold, actions.setItalic, actions.insertBulletsList, actions.insertOrderedList, actions.insertLink]}
+												style={styles.richToolbar}
+											/>
+											<TouchableOpacity style={styles.button} onPress={saveContent} disabled={saving || !selectedId}>
+												<Text style={styles.buttonText}>{saving ? 'Saving...' : 'Save'}</Text>
+											</TouchableOpacity>
+										</>
+									)}
+								</View>
+							</ScrollView>
+						</SafeAreaView>
+					)}
+				</Tab.Screen>
+				<Tab.Screen name="Profile" component={ProfileScreen} />
+			</Tab.Navigator>
+		</NavigationContainer>
 	);
 }
 
@@ -101,23 +180,18 @@ const styles = StyleSheet.create({
 		fontWeight: 'bold',
 		fontSize: 16,
 	},
-	statsRow: {
-		flexDirection: 'row',
-		justifyContent: 'space-between',
-		marginTop: 12,
+	richEditor: {
+		minHeight: 150,
+		borderColor: '#ddd',
+		borderWidth: 1,
+		borderRadius: 8,
+		marginBottom: 10,
+		padding: 8,
+		backgroundColor: '#fff',
 	},
-	statsItem: {
-		flex: 1,
-		alignItems: 'center',
-	},
-	statsLabel: {
-		fontSize: 14,
-		color: '#666',
-		marginBottom: 4,
-	},
-	statsValue: {
-		fontSize: 18,
-		fontWeight: 'bold',
-		color: '#4F8EF7',
+	richToolbar: {
+		borderRadius: 8,
+		backgroundColor: '#f0f0f0',
+		marginBottom: 10,
 	},
 });

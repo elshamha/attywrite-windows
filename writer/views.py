@@ -1,6 +1,33 @@
 from django.views.decorators.csrf import csrf_exempt
 from django.contrib.auth.decorators import login_required
+from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
+from django.urls import reverse_lazy, reverse
+from django.views.decorators.http import require_http_methods
+from django.contrib.auth import authenticate, login
+from django.contrib import messages
+from django.contrib.auth.models import User
+from django.db.models import Q, Max, F
+from django.db import models, transaction
+from django.shortcuts import render, redirect, get_object_or_404
 import requests
+import re
+import os
+import json
+import tempfile
+import random
+import mimetypes
+from django.conf import settings
+
+from .models import (Document, Project, Chapter, AIAssistanceRequest, Character, 
+                    ImportedDocument, ProjectCollaborator, WritingTheme, 
+                    PersonalLibrary, WritingSession)
+from .forms import (DocumentForm, ProjectForm, ChapterForm, AIAssistanceForm, 
+                   CharacterForm, ImportDocumentForm, CollaboratorForm)
+from .document_parser import extract_text_from_file
+from django.core.paginator import Paginator
+from django.db import IntegrityError
 
 # AI Quote Extraction & Summarization Endpoint
 @csrf_exempt
@@ -87,95 +114,20 @@ def latest_editor_shortcut(request):
     from .models import Project
     latest_project = Project.objects.filter(author=request.user).order_by('-updated_at').first()
     if latest_project:
-        return redirect('writer:chapter_editor', project_id=latest_project.pk)
+        return redirect('writer:google_docs_editor_project', project_id=latest_project.pk)
     else:
-        return redirect('writer:project_create')
-# TinyMCE Editor View (for both documents and chapters)
-from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth.decorators import login_required
-@login_required
-def tinymce_editor(request):
-    # For demo: store in session, or extend to DB as needed
-    if request.method == 'POST':
-        action = request.POST.get('action')
-        title = request.POST.get('title', '')
-        content = request.POST.get('content', '')
-        if action == 'save':
-            request.session['tinymce_editor_title'] = title
-            request.session['tinymce_editor_content'] = content
-            return JsonResponse({'status': 'success'})
-        elif action == 'save_to_library':
-            # Save as a Document for now
-            doc = Document.objects.create(
-                title=title or 'Untitled',
-                content=content,
-                author=request.user
-            )
-            return JsonResponse({'status': 'success', 'message': 'Saved to library!'})
-        return JsonResponse({'status': 'error', 'message': 'Invalid action'})
-    title = request.session.get('tinymce_editor_title', '')
-    content = request.session.get('tinymce_editor_content', '')
-    return render(request, 'writer/tinymce_editor.html', {'title': title, 'content': content})
+        return redirect('writer:google_docs_editor')
 
-from django.http import HttpResponseRedirect, HttpResponse, JsonResponse
-from django.contrib.auth.decorators import login_required
-from django.contrib.auth.mixins import LoginRequiredMixin
-from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
-from django.urls import reverse_lazy, reverse
-from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_http_methods
-from django.contrib.auth import authenticate, login
-from django.contrib import messages
-from django.contrib.auth.models import User
-from django.db.models import Q, Max, F
-from django.db import models, transaction
-import re
-from .models import (Document, Project, Chapter, AIAssistanceRequest, Character, 
-                    ImportedDocument, ProjectCollaborator, WritingTheme, 
-                    PersonalLibrary, WritingSession)
-from .forms import (DocumentForm, ProjectForm, ChapterForm, AIAssistanceForm, 
-                   CharacterForm, ImportDocumentForm, CollaboratorForm)
-import json
-import random
-import os
-import mimetypes
-from django.conf import settings
-from .document_parser import extract_text_from_file  # , is_google_docs_url
-import tempfile
 
-# Simple Editor View
-@login_required
-def simple_editor(request):
-    # For demo: store in session, or extend to DB as needed
-    if request.method == 'POST':
-        action = request.POST.get('action')
-        title = request.POST.get('title', '')
-        content = request.POST.get('content', '')
-        if action == 'save':
-            request.session['simple_editor_title'] = title
-            request.session['simple_editor_content'] = content
-            return JsonResponse({'status': 'success'})
-        elif action == 'save_to_library':
-            # Save as a Document for now
-            doc = Document.objects.create(
-                title=title or 'Untitled',
-                content=content,
-                author=request.user
-            )
-            return JsonResponse({'status': 'success', 'message': 'Saved to library!'})
-        return JsonResponse({'status': 'error', 'message': 'Invalid action'})
-    title = request.session.get('simple_editor_title', '')
-    content = request.session.get('simple_editor_content', '')
-    return render(request, 'writer/simple_editor.html', {'title': title, 'content': content})
 
-# Editor shortcut view
+# Editor shortcut view - redirects to Google Docs editor
 def editor_shortcut(request):
     from .models import Project
-    project = Project.objects.order_by('id').first()
+    project = Project.objects.filter(author=request.user).order_by('-updated_at').first()
     if project:
-        return HttpResponseRedirect(reverse('writer:chapter_editor', args=[project.pk]))
+        return HttpResponseRedirect(reverse('writer:google_docs_editor_project', args=[project.pk]))
     else:
-        return HttpResponse('<div style="text-align:center;margin-top:3em;font-size:1.5em;">No projects found. Please create a project first.</div>')
+        return HttpResponseRedirect(reverse('writer:google_docs_editor'))
 
 
 # Personal Library Views
@@ -961,6 +913,112 @@ class DocumentDeleteView(LoginRequiredMixin, DeleteView):
         return Document.objects.filter(author=self.request.user)
 
 
+# Google Docs-like Editor View
+@login_required
+def google_docs_editor(request, document_id=None, project_id=None):
+    """
+    Google Docs-like editor for documents and chapters
+    """
+    from django.http import JsonResponse
+    import json
+    
+    document = None
+    project = None
+    
+    # Handle document editing
+    if document_id:
+        document = get_object_or_404(Document, id=document_id, author=request.user)
+        project = document.project
+    
+    # Handle new document creation
+    elif project_id:
+        project = get_object_or_404(Project, id=project_id, author=request.user)
+        # Check if project already has a main document
+        document = Document.objects.filter(project=project, author=request.user).first()
+        
+        if not document:
+            # Create a new document for this project
+            document = Document.objects.create(
+                title=f"{project.title} - Document",
+                author=request.user,
+                project=project,
+                content=f'<h1>{project.title}</h1><p>{project.description or "Start writing your project here..."}</p>'
+            )
+    else:
+        # Create a document linked to the user's Personal Writing project
+        personal_project, created = Project.objects.get_or_create(
+            title="Personal Writing",
+            author=request.user,
+            defaults={
+                'description': 'Collection of personal writing and standalone documents',
+                'genre': 'General'
+            }
+        )
+        
+        if request.method == 'POST':
+            title = request.POST.get('title', 'Untitled Document')
+            document = Document.objects.create(
+                title=title,
+                author=request.user,
+                project=personal_project,
+                content=''
+            )
+        else:
+            # For GET requests without document_id, create a new document
+            document = Document.objects.create(
+                title='Untitled Document',
+                author=request.user,
+                project=personal_project,
+                content=''
+            )
+        
+        project = personal_project
+    
+    # Handle POST requests (saving)
+    if request.method == 'POST':
+        try:
+            # Handle JSON requests for auto-save
+            if request.content_type == 'application/json':
+                data = json.loads(request.body)
+                title = data.get('title', document.title if document else 'Untitled Document')
+                content = data.get('content', '')
+            else:
+                # Handle form requests
+                title = request.POST.get('title', document.title if document else 'Untitled Document')
+                content = request.POST.get('content', '')
+            
+            if document:
+                document.title = title
+                document.content = content
+                document.save()
+                
+                return JsonResponse({
+                    'success': True,
+                    'message': 'Document saved successfully',
+                    'document_id': document.id,
+                    'word_count': document.word_count
+                })
+            else:
+                return JsonResponse({
+                    'success': False,
+                    'error': 'Document not found'
+                })
+                
+        except Exception as e:
+            return JsonResponse({
+                'success': False,
+                'error': str(e)
+            })
+    
+    # Handle GET requests (loading)
+    context = {
+        'document': document,
+        'project': project,
+    }
+    
+    return render(request, 'writer/google_docs_editor.html', context)
+
+
 # Document Import Views
 @login_required
 def import_document(request):
@@ -1264,8 +1322,10 @@ def ajax_create_chapter(request):
 
 @login_required
 def dashboard(request):
-    recent_documents = Document.objects.filter(author=request.user)[:5]
+    # Get recent documents with more details for the dashboard
+    recent_documents = Document.objects.filter(author=request.user).order_by('-updated_at')[:8]
     
+    # Calculate total statistics
     total_documents = Document.objects.filter(author=request.user).count()
     total_projects = Project.objects.filter(
         Q(author=request.user) | Q(collaborators=request.user)
@@ -1280,15 +1340,8 @@ def dashboard(request):
         ).distinct()
     ).count()
     
-    # Get user projects for library bookshelf
-    user_projects = Project.objects.filter(author=request.user).select_related('author')
-    
-    # Create shelves with max 7 books each
-    shelves = []
-    projects_list = list(user_projects)
-    for i in range(0, len(projects_list), 7):
-        shelf = projects_list[i:i+7]
-        shelves.append(shelf)
+    # Get user projects for compact bookshelf (ordered by most recently updated)
+    user_projects = Project.objects.filter(author=request.user).select_related('author').order_by('-updated_at')
     
     context = {
         'recent_documents': recent_documents,
@@ -1297,7 +1350,6 @@ def dashboard(request):
         'total_words': total_words,
         'total_characters': user_characters,
         'user_projects': user_projects,
-        'shelves': shelves,
     }
     return render(request, 'writer/dashboard.html', context)
 
@@ -1652,16 +1704,38 @@ def auto_save(request):
                 'word_count': document.word_count
             })
         else:
-            # Create new document
+            # Create new document - check if it should be linked to a project
+            project_id = data.get('project_id')
+            project = None
+            
+            if project_id:
+                try:
+                    project = Project.objects.get(id=project_id, author=request.user)
+                except Project.DoesNotExist:
+                    project = None
+            
+            # If no project specified, create or find a default "Personal Writing" project
+            if not project:
+                project, created = Project.objects.get_or_create(
+                    title="Personal Writing",
+                    author=request.user,
+                    defaults={
+                        'description': 'Collection of personal writing and standalone documents',
+                        'genre': 'General'
+                    }
+                )
+            
             document = Document.objects.create(
                 title=title,
                 content=content,
-                author=request.user
+                author=request.user,
+                project=project
             )
             return JsonResponse({
                 'status': 'success',
                 'document_id': document.id,
-                'word_count': document.word_count
+                'word_count': document.word_count,
+                'project_id': project.id if project else None
             })
     
     return JsonResponse({'status': 'error'})

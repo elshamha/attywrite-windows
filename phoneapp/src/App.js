@@ -12,7 +12,6 @@ import CommentPanel from './CommentPanel';
 import './App.css';
 import './modern-mobile.css';
 import Login from './Login';
-import Register from './Register';
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import ErrorBoundary from './ErrorBoundary';
 import Reminders from './Reminders';
@@ -83,7 +82,7 @@ function App() {
         headers: { Authorization: `Bearer ${token}` },
         signal: controller.signal
       }),
-      fetch('http://127.0.0.1:8000/api/users/', {
+      fetch('http://127.0.0.1:8000/api/api/users/', {
         headers: { Authorization: `Bearer ${token}` },
         signal: controller.signal
       })
@@ -133,7 +132,7 @@ function App() {
   }, [token, isDemoMode]);
 
   function fetchProjects() {
-    fetch('http://127.0.0.1:8000/api/projects/', {
+    fetch('http://127.0.0.1:8000/api/api/projects/', {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then((res) => res.json())
@@ -142,7 +141,7 @@ function App() {
   }
 
   function fetchDocuments() {
-    fetch('http://127.0.0.1:8000/api/documents/', {
+    fetch('http://127.0.0.1:8000/api/api/documents/', {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then((res) => res.json())
@@ -154,7 +153,7 @@ function App() {
     fetchProjects();
   }
   function handleProjectDelete(id) {
-    fetch(`http://127.0.0.1:8000/api/projects/${id}/`, {
+    fetch(`http://127.0.0.1:8000/api/api/projects/${id}/`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${token}` }
     })
@@ -164,7 +163,7 @@ function App() {
     setEditingProject(project);
   }
   function handleProjectUpdate(updated) {
-    fetch(`http://127.0.0.1:8000/api/projects/${updated.id}/`, {
+    fetch(`http://127.0.0.1:8000/api/api/projects/${updated.id}/`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -182,7 +181,7 @@ function App() {
     fetchDocuments();
   }
   function handleDocumentDelete(id) {
-    fetch(`http://127.0.0.1:8000/api/documents/${id}/`, {
+    fetch(`http://127.0.0.1:8000/api/api/documents/${id}/`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${token}` }
     })
@@ -192,7 +191,7 @@ function App() {
     setEditingDocument(doc);
   }
   function handleDocumentUpdate(updated) {
-    fetch(`http://127.0.0.1:8000/api/documents/${updated.id}/`, {
+    fetch(`http://127.0.0.1:8000/api/api/documents/${updated.id}/`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -225,16 +224,12 @@ function App() {
             element={<Login onLogin={handleLogin} />}
           />
           <Route
-            path="/register"
-            element={<Register />}
-          />
-          <Route
             path="/"
             element={
               token ? (
                 <div className="App">
                   <header className="App-header">
-                    <h1 style={{marginBottom:16}}>Atticus Writer Mobile</h1>
+                    <h1 style={{marginBottom:16}}>A Writer's Web Dream</h1>
                     <button 
                       className="theme-toggle"
                       style={{

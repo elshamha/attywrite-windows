@@ -5,7 +5,21 @@
 
 <div class="container mb-4">
     <div class="quick-actions">
-
+        <div class="text-center">
+            <h4 style="color: #ffffff; margin-bottom: 20px;">Quick Actions</h4>
+            <a href="{% url 'writer:google_docs_editor' %}" class="action-button primary">
+                <i class="fas fa-plus me-2"></i>New Document
+            </a>
+            <a href="{% url 'writer:project_create' %}" class="action-button">
+                <i class="fas fa-book me-2"></i>New Project
+            </a>
+            <a href="{% url 'writer:project_list' %}" class="action-button">
+                <i class="fas fa-list me-2"></i>All Projects
+            </a>
+            <a href="{% url 'writer:personal_library' %}" class="action-button">
+                <i class="fas fa-library me-2"></i>My Library
+            </a>
+        </div>
     </div>
 </div>
 
@@ -508,56 +522,17 @@ body.dark-mode {
     border-radius: 16px 16px 8px 8px;
     padding: 22px 16px;
     box-shadow: 
-        0 4px 15px rgba(0, 0, 0, 0.2),
-        inset 0 1px 3px rgba(255, 255, 255, 0.3);
+        0 10px 32px rgba(0, 0, 0, 0.22),
+        0 1.5px 6px rgba(0, 0, 0, 0.08),
+        inset 0 0 18px 2px rgba(255, 255, 255, 0.12),
+        inset 0 0 8px 0 rgba(0, 0, 0, 0.10),
+        8px 0 18px -8px rgba(0, 0, 0, 0.18);
     position: relative;
     overflow: hidden;
     backdrop-filter: blur(10px);
-    }
-    background: linear-gradient(120deg, 
-        var(--book-color-1, #667eea) 0%, 
-        var(--book-color-2, #764ba2) 60%,
-        #fff 100%);
-    border: 1.5px solid #b8b8b8;
-    border-radius: 16px 16px 8px 8px;
-    padding: 22px 16px;
-    box-shadow: 0 10px 32px rgba(0,0,0,0.22),
-        0 1.5px 6px rgba(0,0,0,0.08),
-        inset 0 0 18px 2px rgba(255,255,255,0.12),
-        inset 0 0 8px 0 rgba(0,0,0,0.10);
-    position: relative;
-    overflow: hidden;
-    backdrop-filter: blur(6px);
-    /* Add spine shadow */
-    box-shadow: 0 10px 32px rgba(0,0,0,0.22),
-        0 1.5px 6px rgba(0,0,0,0.08),
-        inset 0 0 18px 2px rgba(255,255,255,0.12),
-        inset 0 0 8px 0 rgba(0,0,0,0.10),
-        8px 0 18px -8px rgba(0,0,0,0.18);
-    /* Subtle highlight */
-    position: relative;
 }
 
 .book-spine::before {
-    content: '';
-    position: absolute;
-    top: 10px;
-    left: 4px;
-    right: 4px;
-    height: 2px;
-    background: rgba(255, 255, 255, 0.3);
-    border-radius: 1px;
-    }
-
-.book-spine::after {
-    content: '';
-    position: absolute;
-    bottom: 10px;
-    left: 4px;
-    right: 4px;
-    height: 1px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 1px;
     content: '';
     position: absolute;
     top: 10px;
@@ -567,12 +542,22 @@ body.dark-mode {
     background: linear-gradient(90deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.1) 100%);
     border-radius: 2px;
     opacity: 0.7;
-    }
+}
+
+.book-spine::after {
+    content: '';
+    position: absolute;
+    bottom: 10px;
+    left: 8px;
+    right: 8px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.05) 100%);
+    border-radius: 2px;
+    opacity: 0.5;
+}
 
 
 .book-title {
-    /* writing-mode: vertical-rl; */
-    /* text-orientation: mixed; */
     font-size: 12px;
     font-weight: 600;
     color: #ffffff;
@@ -584,15 +569,6 @@ body.dark-mode {
     justify-content: center;
     word-break: break-word;
     font-family: 'Lora', serif;
-    content: '';
-    position: absolute;
-    bottom: 10px;
-    left: 8px;
-    right: 8px;
-    height: 2px;
-    background: linear-gradient(90deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.05) 100%);
-    border-radius: 2px;
-    opacity: 0.5;
 }
 /* Modern Color Variations */
 .book:nth-child(odd) {
@@ -796,83 +772,593 @@ body.dark-mode {
 .admin-tool-button:hover span {
     color: #ffffff !important;
 }
+
+/* Writer Dashboard Components */
+.writer-dashboard {
+    min-height: 100vh;
+    padding: 20px 0;
+}
+
+.writer-header {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.writer-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ffffff !important;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.writer-subtitle {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 1.1rem;
+    margin: 0;
+    margin-top: 8px;
+}
+
+.btn-writer-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 15px;
+    padding: 12px 24px;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.btn-writer-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    color: #ffffff !important;
+    text-decoration: none;
+}
+
+/* Library Section */
+.library-section {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.section-header {
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.section-header h3 {
+    color: #ffffff !important;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 0;
+    flex: 1;
+}
+
+.view-all-link {
+    color: #4fd1c7 !important;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 16px;
+    background: rgba(79, 209, 199, 0.1);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.view-all-link:hover {
+    background: rgba(79, 209, 199, 0.2);
+    color: #4fd1c7 !important;
+    text-decoration: none;
+}
+
+/* Compact Bookshelf */
+.bookshelf-compact {
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.books-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 10px 5px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.books-row::-webkit-scrollbar {
+    height: 6px;
+}
+
+.books-row::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.books-row::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+}
+
+.book-compact {
+    min-width: 85px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: bottom center;
+}
+
+.book-compact:hover {
+    transform: translateY(-8px) scale(1.05);
+}
+
+.book-spine-compact {
+    height: 140px;
+    width: 85px;
+    background: linear-gradient(135deg, var(--book-color-1, #667eea) 0%, var(--book-color-2, #764ba2) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px 12px 4px 4px;
+    padding: 12px 8px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.book-spine-compact::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 6px;
+    right: 6px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 1px;
+}
+
+.book-spine-compact::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 6px;
+    right: 6px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 1px;
+}
+
+.book-title-compact {
+    font-size: 10px;
+    font-weight: 600;
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    line-height: 1.2;
+    text-align: center;
+    word-break: break-word;
+    font-family: 'Segoe UI', sans-serif;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    hyphens: auto;
+}
+
+.book-stats {
+    font-size: 8px;
+    color: rgba(255, 255, 255, 0.8) !important;
+    text-align: center;
+    margin-top: 5px;
+}
+
+/* New Project Book */
+.book-compact.new-project .book-spine-compact {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.book-compact.new-project .book-spine-compact i {
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.book-compact.new-project .book-spine-compact span {
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.6) !important;
+    font-weight: 600;
+    text-align: center;
+}
+
+.book-compact.new-project:hover .book-spine-compact {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.1) 100%);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.book-compact.new-project:hover .book-spine-compact i,
+.book-compact.new-project:hover .book-spine-compact span {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Empty Library */
+.empty-library {
+    text-align: center;
+    padding: 60px 20px;
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.empty-library i {
+    font-size: 4rem;
+    color: #4fd1c7 !important;
+    margin-bottom: 20px;
+    opacity: 0.7;
+}
+
+.empty-library h4 {
+    color: #ffffff !important;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.empty-library p {
+    color: rgba(255, 255, 255, 0.7) !important;
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+}
+
+/* Recent Documents */
+.recent-documents {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.documents-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.document-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.document-card:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.document-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+}
+
+.document-icon i {
+    font-size: 20px;
+    color: #ffffff !important;
+}
+
+.document-info h4 {
+    color: #ffffff !important;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.document-info p {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.document-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.no-documents {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.no-documents i {
+    font-size: 3rem;
+    color: #4fd1c7 !important;
+    margin-bottom: 15px;
+    opacity: 0.7;
+}
+
+/* Book Color Variations for Compact Bookshelf */
+.book-compact:nth-child(1) { --book-color-1: #667eea; --book-color-2: #764ba2; }
+.book-compact:nth-child(2) { --book-color-1: #4facfe; --book-color-2: #00f2fe; }
+.book-compact:nth-child(3) { --book-color-1: #fa709a; --book-color-2: #fee140; }
+.book-compact:nth-child(4) { --book-color-1: #134e5e; --book-color-2: #71b280; }
+.book-compact:nth-child(5) { --book-color-1: #8e2de2; --book-color-2: #4a00e0; }
+.book-compact:nth-child(6) { --book-color-1: #00c9ff; --book-color-2: #92fe9d; }
+.book-compact:nth-child(7) { --book-color-1: #fc466b; --book-color-2: #3f5efb; }
+
+/* Modal Styling */
+.docs-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+.docs-modal-content {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(25px);
+    margin: 15% auto;
+    padding: 0;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.docs-modal-header {
+    background: rgba(102, 126, 234, 0.1);
+    padding: 20px 25px;
+    border-radius: 20px 20px 0 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.docs-modal-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #333 !important;
+}
+
+.docs-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    font-weight: bold;
+    color: #666;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.docs-modal-close:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: #333;
+}
+
+.docs-modal-body {
+    padding: 25px;
+}
+
+.docs-modal-body .btn {
+    border-radius: 15px;
+    padding: 15px 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.docs-modal-body .btn:hover {
+    transform: translateY(-2px);
+}
+
+.docs-modal-body .btn small {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .writer-header {
+        padding: 20px;
+        text-align: center;
+    }
+    
+    .writer-title {
+        font-size: 2rem;
+    }
+    
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .books-row {
+        gap: 10px;
+    }
+    
+    .book-compact {
+        min-width: 75px;
+    }
+    
+    .book-spine-compact {
+        width: 75px;
+        height: 120px;
+        padding: 10px 6px;
+    }
+    
+    .documents-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .library-section, .recent-documents {
+        padding: 20px;
+    }
+    
+    .docs-modal-content {
+        margin: 10% auto;
+        width: 95%;
+    }
+    
+    .docs-modal-header, .docs-modal-body {
+        padding: 20px;
+    }
+}
 </style>
 
-<div class="container-lg">
-    <!-- Hero Welcome Section -->
-    <div class="dashboard-hero">
-        <div class="hero-content">
-            <h1 class="hero-title">Welcome back, {{ user.first_name|default:user.username }}!</h1>
-            <p class="hero-subtitle">Ready to create something amazing today?</p>
-            <div class="mt-4">
-                <a href="{% url 'writer:project_list' %}" class="action-button primary">
-                    <i class="fas fa-folder-open me-2"></i>My Writing Projects
-                </a>
-                <a href="{% url 'writer:personal_library' %}" class="action-button secondary ms-2">
-                    <i class="fas fa-book-open me-2"></i>My Library
-                </a>
-                <!-- Import Document link removed -->
+<div class="writer-dashboard">
+    <!-- Header -->
+    <div class="writer-header">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="writer-title">
+                        <i class="fas fa-feather-alt me-2"></i>
+                        A Writer's Web Dream
+                    </h1>
+                    <p class="writer-subtitle">Your writing sanctuary - accessible anywhere, anytime</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="writer-actions">
+                        <a href="{% url 'writer:google_docs_editor' %}" class="btn-writer-primary">
+                            <i class="fas fa-plus me-2"></i>New Document
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Content Sections -->
-    <div class="row">
-        <!-- Main Content - Left Side -->
-        <div class="col-lg-8 mb-4">
-            <!-- Personal Library Section -->
-            <div class="glass-card content-card mb-4">
-                <div class="card-header-modern">
-                    <h6 style="color: #ffffff !important;">
-                        <i class="fas fa-book-open me-2 ethereal-icon-glow"></i>My Personal Library
-                    </h6>
-                    {# View All link removed #}
-                </div>
-                <div class="card-body">
-                    <!-- Multi-Shelf Bookshelf -->
-                    {% if user_projects %}
-                    <div class="bookshelf-container">
-                        {% for shelf_projects in shelves %}
-                        <div class="bookshelf mb-4">
-                            <div class="bookshelf-books">
-                                {% for project in shelf_projects %}
-                                <a class="book" href="{% url 'writer:personal_library' %}?project_id={{ project.pk }}" style="text-decoration: none;">
-                                    <div class="book-spine">
-                                        <div class="book-cover-title">
-                                                {% if project.cover_text %}
-                                                    {{ project.cover_text|truncatewords:2 }}
-                                                {% else %}
-                                                    {{ project.title|truncatechars:15 }}
-                                                {% endif %}
-                                        </div>
+    <!-- Main Content -->
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <!-- Recent Documents -->
+            <div class="col-lg-8">
+                <!-- My Library Bookshelf -->
+                <div class="library-section">
+                    <div class="section-header">
+                        <h3><i class="fas fa-book me-2"></i>My Library</h3>
+                        <a href="{% url 'writer:project_list' %}" class="view-all-link">View All Projects</a>
+                    </div>
+                    
+                    <div class="bookshelf-compact">
+                        {% if user_projects %}
+                            <div class="books-row">
+                                {% for project in user_projects|slice:":6" %}
+                                <div class="book-compact" onclick="openProject({{ project.pk }}, '{{ project.title|escapejs }}')">
+                                    <div class="book-spine-compact">
+                                        <div class="book-title-compact">{{ project.title|truncatechars:12 }}</div>
+                                        <div class="book-stats">{{ project.total_word_count|default:0 }} words</div>
                                     </div>
-                                </a>
+                                </div>
                                 {% endfor %}
-                                <!-- Fill remaining slots with empty books if less than 7 -->
-                                {% for i in "1234567"|make_list %}
-                                    {% if forloop.counter0 >= shelf_projects|length %}
-                                    <div class="book empty-book">
-                                        <div class="book-spine empty-spine"></div>
+                                <!-- Add new project slot -->
+                                <div class="book-compact new-project" onclick="createNewProject()">
+                                    <div class="book-spine-compact new">
+                                        <i class="fas fa-plus"></i>
+                                        <span>New Project</span>
                                     </div>
-                                    {% endif %}
-                                {% endfor %}
+                                </div>
                             </div>
-                            <!-- Bookshelf base -->
-                            <div class="bookshelf-base"></div>
+                        {% else %}
+                            <div class="empty-library">
+                                <i class="fas fa-book-open"></i>
+                                <h4>Start Your Writing Journey</h4>
+                                <p>Create your first project and begin writing</p>
+                                <button class="btn-writer-primary" onclick="createNewProject()">
+                                    <i class="fas fa-plus me-2"></i>Create First Project
+                                </button>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Recent Documents -->
+                <div class="recent-documents mt-4">
+                    <div class="section-header">
+                        <h3><i class="fas fa-history me-2"></i>Recent Documents</h3>
+                    </div>
+                    
+                    <div class="documents-grid">
+                        {% for doc in recent_documents|slice:":4" %}
+                        <div class="document-card" onclick="openDocument({{ doc.id }})">
+                            <div class="document-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="document-info">
+                                <h4>{{ doc.title }}</h4>
+                                <p>{{ doc.content|striptags|truncatewords:10 }}</p>
+                                <div class="document-meta">
+                                    <span>{{ doc.word_count }} words</span>
+                                    <span>{{ doc.updated_at|timesince }} ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <div class="no-documents">
+                            <i class="fas fa-edit"></i>
+                            <p>No recent documents. Start writing to see them here!</p>
                         </div>
                         {% endfor %}
                     </div>
-                    {% endif %}
-                    {% if not user_projects %}
-                    <div class="empty-library-state">
-                        <i class="fas fa-book-open ethereal-icon-glow mb-3" style="font-size: 3rem; color: #ffffff; opacity: 0.3;"></i>
-                        <h6 style="color: #ffffff; opacity: 0.7;">Your library is waiting for its first book</h6>
-                        <p style="color: #ffffff; opacity: 0.5; font-size: 0.9rem;">Create your first project or import a document to get started</p>
-                    </div>
-                    {% endif %}
                 </div>
             </div>
-        </div>
 
         <!-- Sidebar - Right Side -->
         <div class="col-lg-4">
@@ -888,10 +1374,6 @@ body.dark-mode {
                             <i class="fas fa-database"></i>
                             <span>Admin Panel</span>
                         </a>
-                        <a href="/admin/writer/project/" class="admin-tool-button" target="_blank" title="Manage Projects">
-                            <i class="fas fa-folder-open"></i>
-                            <span>Projects</span>
-                        </a>
                         <a href="/admin/auth/user/" class="admin-tool-button" target="_blank" title="Manage Users">
                             <i class="fas fa-users"></i>
                             <span>Users</span>
@@ -902,6 +1384,29 @@ body.dark-mode {
             </div>
             {% endif %}
 
+        </div>
+    </div>
+</div>
+
+<!-- Project Options Modal -->
+<div id="project-options-modal" class="docs-modal">
+    <div class="docs-modal-content" style="width: 400px;">
+        <div class="docs-modal-header">
+            <h3 id="project-modal-title">Project Options</h3>
+            <button class="docs-modal-close" onclick="closeProjectOptions()">&times;</button>
+        </div>
+        <div class="docs-modal-body">
+            <div class="d-grid gap-3">
+                <button class="btn btn-primary btn-lg" onclick="openProjectInChapterEditor()">
+                    <i class="fas fa-edit me-2"></i>
+                    Open Project Editor
+                    <small class="d-block text-light">Start writing in this project</small>
+                </button>
+                <button class="btn btn-outline-secondary" onclick="viewProjectDetails()">
+                    <i class="fas fa-eye me-2"></i>
+                    View Project Details
+                </button>
+            </div>
         </div>
     </div>
 </div>
@@ -1070,44 +1575,51 @@ function generateBookSummary(projectId) {
 document.addEventListener('keydown', function(event) {
     if (event.key === 'Escape') {
         closeBookPopup();
+        closeProjectOptions();
     }
 });
 
-// Organize books into multiple shelves (max 7 per shelf)
-function organizeBookshelves() {
-    const bookshelfContainer = document.querySelector('.bookshelf-container');
-    const originalBookshelf = document.getElementById('bookshelf');
-    
-    if (!originalBookshelf) return;
-    
-    const books = Array.from(originalBookshelf.querySelectorAll('.book'));
-    
-    // If 7 or fewer books, keep single shelf
-    if (books.length <= 7) return;
-    
-    // Clear the container
-    bookshelfContainer.innerHTML = '';
-    
-    // Create shelves with max 7 books each
-    let shelfNumber = 1;
-    for (let i = 0; i < books.length; i += 7) {
-        const shelf = document.createElement('div');
-        shelf.className = 'bookshelf';
-        shelf.id = `bookshelf-${shelfNumber}`;
-        
-        // Add books to this shelf
-        const shelfBooks = books.slice(i, i + 7);
-        shelfBooks.forEach(book => shelf.appendChild(book));
-        
-        bookshelfContainer.appendChild(shelf);
-        shelfNumber++;
+// Project Options Modal Functions
+let currentProjectId = null;
+
+function showProjectOptions(projectId, projectTitle) {
+    currentProjectId = projectId;
+    document.getElementById('project-modal-title').textContent = projectTitle;
+    document.getElementById('project-options-modal').style.display = 'block';
+}
+
+function closeProjectOptions() {
+    document.getElementById('project-options-modal').style.display = 'none';
+    currentProjectId = null;
+}
+
+function openProjectInChapterEditor() {
+    if (currentProjectId) {
+        window.location.href = `/writer/projects/${currentProjectId}/editor/`;
     }
 }
 
-// Run on page load
-document.addEventListener('DOMContentLoaded', function() {
-    organizeBookshelves();
-});
+function viewProjectDetails() {
+    if (currentProjectId) {
+        window.location.href = `/writer/projects/${currentProjectId}/`;
+    }
+}
+
+// New Dashboard Functions
+function openProject(projectId, projectTitle) {
+    // Show project options modal
+    showProjectOptions(projectId, projectTitle);
+}
+
+function createNewProject() {
+    // Redirect to project creation page
+    window.location.href = '/writer/projects/new/';
+}
+
+function openDocument(documentId) {
+    // Open document in Google Docs editor
+    window.location.href = `/writer/docs-editor/${documentId}/`;
+}
 
 // Old functions to remove
 function flipBook(bookElement, projectId) {

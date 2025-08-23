@@ -699,58 +699,34 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     {% if user.is_authenticated %}
-                    <!-- Mobile-first navigation items -->
+                    <!-- Mobile Navigation -->
                     <li class="nav-item">
                         <a class="nav-link active-nav" href="{% url 'writer:dashboard' %}">
-                            <i class="fas fa-tachometer-alt me-1"></i>
-                            <span class="d-lg-inline">Dashboard</span>
+                            <i class="fas fa-home me-1"></i>
+                            <span class="d-lg-inline">Home</span>
                         </a>
                     </li>
-                    
-                    <!-- Mobile: Simple Project link, Desktop: Dropdown -->
                     <li class="nav-item d-lg-none">
                         <a class="nav-link" href="{% url 'writer:project_list' %}">
-                            <i class="fas fa-folder-open me-1"></i>Projects
+                            <i class="fas fa-folder-open me-1"></i>My Projects
                         </a>
                     </li>
-                    {# Library link removed from mobile nav #}
-                    <!-- Editor link removed from mobile nav -->
+                    <li class="nav-item d-lg-none">
+                        <a class="nav-link" href="{% url 'writer:google_docs_editor' %}">
+                            <i class="fas fa-plus me-1"></i>New Document
+                        </a>
+                    </li>
                     
-                    <!-- Desktop dropdowns -->
-                    {# My Library link removed from desktop nav #}
-                    <li class="nav-item dropdown d-none d-lg-block">
-                        <a class="nav-link dropdown-toggle" href="#" id="projectsDropdown" role="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-folder-open me-1"></i>Projects
+                    <!-- Simplified Desktop Navigation -->
+                    <li class="nav-item d-none d-lg-block">
+                        <a class="nav-link" href="{% url 'writer:project_list' %}">
+                            <i class="fas fa-folder-open me-1"></i>My Projects
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-modern">
-                            <li><a class="dropdown-item" href="{% url 'writer:project_list' %}">
-                                <i class="fas fa-list me-2"></i>All Projects
-                            </a></li>
-                        </ul>
                     </li>
-                    <li class="nav-item dropdown d-none d-lg-block">
-                        <a class="nav-link dropdown-toggle" href="#" id="toolsDropdown" role="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-magic me-1"></i>Coming Soon
+                    <li class="nav-item d-none d-lg-block">
+                        <a class="nav-link" href="{% url 'writer:google_docs_editor' %}">
+                            <i class="fas fa-plus me-1"></i>New Document
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-modern">
-                            <li><a class="dropdown-item" href="{% url 'writer:document_list' %}">
-                                <i class="fas fa-file-alt me-2"></i>All Documents
-                            </a></li>
-                            <!-- Coming soon: new tools will appear here -->
-                        </ul>
-                    </li>
-                    <li class="nav-item dropdown d-none d-lg-block">
-                        <a class="nav-link dropdown-toggle" href="#" id="themesDropdown" role="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-palette me-1"></i>Themes
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-modern">
-                            <li><a class="dropdown-item" href="#" onclick="showThemeSelector()">
-                                <i class="fas fa-palette me-2"></i>Writing Themes
-                            </a></li>
-                            <li><a class="dropdown-item" href="#" onclick="toggleDarkMode()">
-                                <i class="fas fa-moon me-2"></i>Dark Mode
-                            </a></li>
-                        </ul>
                     </li>
                     {% endif %}
                 </ul>

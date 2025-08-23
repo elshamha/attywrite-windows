@@ -14,8 +14,8 @@ app_name = 'writer'
 
 urlpatterns = [
     path('stats/', views.stats_api, name='stats_api'),
-    path('tinymce-editor/', views.tinymce_editor, name='tinymce_editor'),
-    path('simple-editor/', views.simple_editor, name='simple_editor'),
+    path('docs-editor/', views.google_docs_editor, name='google_docs_editor'),
+    path('docs-editor/<int:document_id>/', views.google_docs_editor, name='google_docs_editor_document'),
     # Editor shortcut
     path('editor/', views.latest_editor_shortcut, name='editor_shortcut'),
     # Dashboard
@@ -74,8 +74,14 @@ urlpatterns = [
     path('projects/api/list/', views.projects_api_list, name='projects_api_list'),
     path('api/ai/quotes/', views.ai_quote_extraction, name='ai_quote_extraction'),
     path('upload-test/', views.upload_test, name='upload_test'),
-        path('endpoint/', views.api_endpoint, name='api-endpoint'),
+    path('endpoint/', api.api_endpoint, name='api_endpoint'),
     path('register/', api.register, name='api_register'),
+    path('csrf/', api.csrf_token, name='csrf_token'),
+    path('stats/', api.stats_endpoint, name='stats_endpoint'),
+    path('reminders/', api.reminders_endpoint, name='reminders_endpoint'),
+    path('chapters/', api.chapters_endpoint, name='chapters_endpoint'),
+    path('chapters/<int:chapter_id>/comments/', api.comments_endpoint, name='comments_endpoint'),
+    path('importeddocuments/', api.ImportedDocumentViewSet.as_view({'get': 'list', 'post': 'create'}), name='importeddocuments_endpoint'),
     
     # AI Assistant
     path('ai-assistant/', views.ai_assistant, name='ai_assistant'),
@@ -101,10 +107,3 @@ urlpatterns = [
     # API endpoints for documents and projects
     path('', include(router.urls)),
 ]
-    
-
-
-# DRF router for API endpoints
-router = routers.DefaultRouter()
-router.register(r'api/documents', DocumentViewSet, basename='document')
-router.register(r'api/projects', ProjectViewSet, basename='project')

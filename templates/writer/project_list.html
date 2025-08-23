@@ -57,9 +57,14 @@
                 <span class="badge bg-secondary mb-2">{{ project.genre }}</span>
                 {% endif %}
                 
+                <div class="btn-group w-100 mb-2" role="group">
+                    <a href="{% url 'writer:chapter_editor' project.pk %}" class="btn btn-primary btn-sm" title="Open Editor">
+                        <i class="fas fa-edit"></i> Open Editor
+                    </a>
+                </div>
                 <div class="btn-group w-100" role="group">
-                    <a href="{% url 'writer:chapter_editor' project.pk %}" class="btn btn-primary btn-sm" title="Open in Editor">
-                        <i class="fas fa-feather-alt"></i> Write
+                    <a href="{% url 'writer:project_detail' project.pk %}" class="btn btn-outline-secondary btn-sm" title="View Project Details">
+                        <i class="fas fa-eye"></i> View
                     </a>
                     <a href="{% url 'writer:project_delete' project.pk %}" class="btn btn-outline-danger btn-sm" title="Delete Project">
                         <i class="fas fa-trash"></i>

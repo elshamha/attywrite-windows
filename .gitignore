@@ -30,8 +30,16 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
-<<<<<<< HEAD
-=======
-node_modules
->>>>>>> 3389f914da0411493cf474311f9d9216daa86411
-node_modules
+
+# Node.js
+node_modules/
+
+# Large files that shouldn't be in git
+*.jdk/
+Oracle_JDK*/
+
+# Gradle build files
+.gradle/
+build/
+buildOutputCleanup/
+nb-cache/

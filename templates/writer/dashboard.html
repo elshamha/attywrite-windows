@@ -24,17 +24,11 @@
 </div>
 
 <style>
-/* Dashboard Modern Styling */
+/* Dashboard Simplified Styling */
+/* Ensure background is never white */
 body {
+    background: var(--ethereal-primary) !important;
     min-height: 100vh;
-}
-
-body, body:not(.dark-mode) {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
-
-body.dark-mode {
-    background: linear-gradient(135deg, #232946 0%, #121629 100%);
 }
 
 /* Hero Welcome Section */
@@ -84,26 +78,18 @@ body.dark-mode {
     margin-bottom: 2rem;
 }
 
-/* Glass Morphism Cards */
+/* Simplified Glass Cards */
 .glass-card {
     background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 20px;
-    box-shadow: 
-        0 8px 32px rgba(0, 0, 0, 0.1),
-        0 4px 16px rgba(0, 0, 0, 0.1),
-        inset 0 1px 1px rgba(255, 255, 255, 0.2);
-    transition: all 0.3s ease;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
     margin-bottom: 2rem;
 }
 
 .glass-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 
-        0 15px 45px rgba(0, 0, 0, 0.15),
-        0 8px 25px rgba(0, 0, 0, 0.1),
-        inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
 }
 
 /* Stats Cards */
@@ -169,7 +155,6 @@ body.dark-mode {
 /* Quick Actions */
 .quick-actions {
     background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(15px);
     border-radius: 20px;
     padding: 2rem;
     border: 1px solid rgba(255, 255, 255, 0.15);
@@ -178,7 +163,6 @@ body.dark-mode {
 
 .action-button {
     background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
     border: 2px solid rgba(255, 255, 255, 0.3);
     border-radius: 25px;
     padding: 15px 25px;
@@ -188,24 +172,9 @@ body.dark-mode {
     margin: 0.5rem;
     display: inline-block;
     transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
 }
 
-.action-button::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-    transition: left 0.3s ease;
-}
-
-.action-button:hover::before {
-    left: 100%;
-}
+/* Simplified button effects */
 
 .action-button:hover {
     transform: translateY(-2px) scale(1.05);
@@ -346,14 +315,7 @@ body.dark-mode {
     }
 }
 
-/* Override all text colors for contrast */
-* {
-    color: #ffffff !important;
-}
-
-.text-muted {
-    color: rgba(255, 255, 255, 0.7) !important;
-}
+/* Simplified text colors - relying on base template */
 
 /* Smooth animations */
 @keyframes float {
@@ -361,9 +323,7 @@ body.dark-mode {
     50% { transform: translateY(-10px); }
 }
 
-.hero-content {
-    animation: float 6s ease-in-out infinite;
-}
+/* Removed floating animation to prevent issues */
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
@@ -427,15 +387,13 @@ body.dark-mode {
     text-decoration: none;
 }
 
-/* Bookshelf Styling - Modern Ethereal Design */
+/* Simplified Bookshelf Styling */
 .bookshelf-container {
     background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 20px;
     padding: 25px;
     margin: 20px 0;
-    position: relative;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
 }
 
@@ -781,7 +739,6 @@ body.dark-mode {
 
 .writer-header {
     background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 20px;
     padding: 30px;
@@ -826,7 +783,6 @@ body.dark-mode {
 /* Library Section */
 .library-section {
     background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 20px;
     padding: 30px;
@@ -1034,7 +990,6 @@ body.dark-mode {
 /* Recent Documents */
 .recent-documents {
     background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 20px;
     padding: 30px;

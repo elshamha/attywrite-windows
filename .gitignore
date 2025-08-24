@@ -37,6 +37,8 @@ node_modules/
 # Large files that shouldn't be in git
 *.jdk/
 Oracle_JDK*/
+google-cloud-sdk*
+*.tar.gz
 
 # Gradle build files
 .gradle/

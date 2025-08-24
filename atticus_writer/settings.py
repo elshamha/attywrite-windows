@@ -11,6 +11,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -25,7 +26,7 @@ SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-)725054@5r4k%g-q7h6@p=5c5&
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'elshamha.pythonanywhere.com', 'device-streaming-8e17d269.ue.r.appspot.com']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'elshamha.pythonanywhere.com', 'device-streaming-8e17d269.ue.r.appspot.com', 'webdream-app.azurewebsites.net']
 
 
 # Application definition
@@ -191,6 +192,15 @@ CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:3000",
     "http://127.0.0.1:3001",
     # Add your frontend URLs here
+]
+
+# CSRF settings
+CSRF_TRUSTED_ORIGINS = [
+    "https://webdream-app.azurewebsites.net",
+    "https://elshamha.pythonanywhere.com",
+    "https://device-streaming-8e17d269.ue.r.appspot.com",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
 ]
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_HEADERS = [

@@ -202,9 +202,11 @@ CSRF_TRUSTED_ORIGINS = [
     "http://localhost:8000",
     "http://127.0.0.1:8000",
 ]
-CSRF_COOKIE_SECURE = True  # Always secure for HTTPS deployments
+CSRF_COOKIE_SECURE = False  # Temporarily disable for debugging
 CSRF_COOKIE_SAMESITE = 'Lax'
-CSRF_USE_SESSIONS = False
+CSRF_USE_SESSIONS = True  # Try using sessions for CSRF
+CSRF_COOKIE_HTTPONLY = False
+CSRF_FAILURE_VIEW = 'django.views.csrf.csrf_failure'
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_HEADERS = [
     'accept',

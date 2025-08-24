@@ -12,6 +12,8 @@ import CommentPanel from './CommentPanel';
 import './App.css';
 import './modern-mobile.css';
 import Login from './Login';
+import WelcomeScreen from './WelcomeScreen';
+import BookLibrary from './BookLibrary';
 import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import ErrorBoundary from './ErrorBoundary';
 import Reminders from './Reminders';
@@ -34,6 +36,7 @@ function App() {
   const [activeTab, setActiveTab] = useState('Home');
   const [templateContent, setTemplateContent] = useState('');
   const [darkMode, setDarkMode] = useState(true); // Default to dark mode for better text visibility
+  const [showWelcome, setShowWelcome] = useState(true); // Show welcome screen first
 
   useEffect(() => {
     document.body.className = darkMode ? 'dark-mode' : '';
@@ -78,11 +81,11 @@ function App() {
     const controller = new AbortController();
     
     Promise.all([
-      fetch('http://127.0.0.1:8000/api/endpoint/', {
+      fetch('http://127.0.0.1:8081/api/endpoint/', {
         headers: { Authorization: `Bearer ${token}` },
         signal: controller.signal
       }),
-      fetch('http://127.0.0.1:8000/api/api/users/', {
+      fetch('http://127.0.0.1:8081/api/api/users/', {
         headers: { Authorization: `Bearer ${token}` },
         signal: controller.signal
       })
@@ -132,7 +135,7 @@ function App() {
   }, [token, isDemoMode]);
 
   function fetchProjects() {
-    fetch('http://127.0.0.1:8000/api/api/projects/', {
+    fetch('http://127.0.0.1:8081/api/api/projects/', {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then((res) => res.json())
@@ -141,7 +144,7 @@ function App() {
   }
 
   function fetchDocuments() {
-    fetch('http://127.0.0.1:8000/api/api/documents/', {
+    fetch('http://127.0.0.1:8081/api/api/documents/', {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then((res) => res.json())
@@ -153,7 +156,7 @@ function App() {
     fetchProjects();
   }
   function handleProjectDelete(id) {
-    fetch(`http://127.0.0.1:8000/api/api/projects/${id}/`, {
+    fetch(`http://127.0.0.1:8081/api/api/projects/${id}/`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${token}` }
     })
@@ -163,7 +166,7 @@ function App() {
     setEditingProject(project);
   }
   function handleProjectUpdate(updated) {
-    fetch(`http://127.0.0.1:8000/api/api/projects/${updated.id}/`, {
+    fetch(`http://127.0.0.1:8081/api/api/projects/${updated.id}/`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -181,7 +184,7 @@ function App() {
     fetchDocuments();
   }
   function handleDocumentDelete(id) {
-    fetch(`http://127.0.0.1:8000/api/api/documents/${id}/`, {
+    fetch(`http://127.0.0.1:8081/api/api/documents/${id}/`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${token}` }
     })
@@ -191,7 +194,7 @@ function App() {
     setEditingDocument(doc);
   }
   function handleDocumentUpdate(updated) {
-    fetch(`http://127.0.0.1:8000/api/api/documents/${updated.id}/`, {
+    fetch(`http://127.0.0.1:8081/api/api/documents/${updated.id}/`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -215,6 +218,11 @@ function App() {
     localStorage.removeItem('token');
   };
 
+  // Show welcome screen first
+  if (showWelcome) {
+    return <WelcomeScreen onContinue={() => setShowWelcome(false)} />;
+  }
+
   return (
     <ErrorBoundary>
       <Router>
@@ -229,65 +237,107 @@ function App() {
               token ? (
                 <div className="App">
                   <header className="App-header">
-                    <h1 style={{marginBottom:16}}>A Writer's Web Dream</h1>
+                    <h1>Writer's Dream</h1>
                     <button 
                       className="theme-toggle"
                       style={{
                         position:'absolute',
-                        top:20,
-                        right:20,
-                        background: 'var(--surface)',
-                        color: 'var(--text)',
-                        border:'1px solid var(--glass-border)',
-                        borderRadius: 'var(--border-radius)',
-                        padding:'10px 18px',
-                        fontSize:'0.9em',
+                        top:12,
+                        right:16,
+                        background: 'rgba(255,255,255,0.2)',
+                        color: 'white',
+                        border:'1px solid rgba(255,255,255,0.3)',
+                        borderRadius: '12px',
+                        padding:'6px 12px',
+                        fontSize:'0.8em',
                         zIndex:10,
-                        backdropFilter: 'var(--backdrop-blur)',
+                        backdropFilter: 'blur(10px)',
                         fontWeight: 500
                       }} 
                       onClick={()=>setDarkMode(dm=>!dm)}
                     >
-                      {darkMode ? '○ Light' : '● Dark'}
+                      {darkMode ? '☀️' : '🌙'}
                     </button>
                     {userInfo.username && (
-                      <div className="card" style={{margin:'18px 0',padding:'16px',textAlign:'left'}}>
-                        <span style={{fontWeight:600}}>Logged in as <strong>{userInfo.username}</strong></span>
-                        <button className="danger" style={{marginLeft:20}} onClick={handleLogout}>Logout</button>
-                        <div style={{marginTop:10, fontSize:'0.95em'}}>
-                          <div>Email: {userInfo.email}</div>
-                          <div>Name: {userInfo.first_name} {userInfo.last_name}</div>
-                        </div>
+                      <div style={{
+                        background: 'rgba(255,255,255,0.1)', 
+                        borderRadius: '12px', 
+                        padding: '8px 12px', 
+                        fontSize: '0.85em',
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        marginTop: '8px'
+                      }}>
+                        <span>👋 {userInfo.username}</span>
+                        <button 
+                          style={{
+                            background: 'rgba(255,107,107,0.2)',
+                            color: 'white',
+                            border: '1px solid rgba(255,107,107,0.3)',
+                            borderRadius: '8px',
+                            padding: '4px 8px',
+                            fontSize: '0.75em'
+                          }}
+                          onClick={handleLogout}
+                        >
+                          Logout
+                        </button>
                       </div>
                     )}
                   </header>
                   {/* Tab content */}
                   {activeTab === 'Home' && (
-                    <div style={{padding:'12px'}}>
-                      <div style={{textAlign:'center',marginBottom:16}}>
-                        <a href="https://elshamha.pythonanywhere.com" target="_blank" rel="noopener noreferrer" className="web-app-link">
-                          ◉ Open Full Web App
+                    <div style={{padding:'8px'}}>
+                      <div style={{textAlign:'center',marginBottom:12}}>
+                        <a 
+                          href="http://localhost:8081" 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          style={{
+                            background: 'linear-gradient(135deg, #667eea, #764ba2)',
+                            color: 'white',
+                            padding: '8px 16px',
+                            borderRadius: '12px',
+                            textDecoration: 'none',
+                            fontSize: '0.9em',
+                            display: 'inline-block',
+                            border: '1px solid rgba(255,255,255,0.2)'
+                          }}
+                        >
+                          🌐 Open Full Web App
                         </a>
                       </div>
                       
-                      <CompactSection title="Profile" icon="⬟" defaultExpanded={true}>
-                        <ProfileEdit token={token} userInfo={userInfo} onUpdated={updated => setUserInfo({...userInfo, ...updated})} />
+                      <CompactSection title="Quick Stats" icon="📊" defaultExpanded={true}>
+                        <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:'8px', textAlign:'center'}}>
+                          <div style={{background:'var(--surface)', padding:'12px', borderRadius:'12px'}}>
+                            <div style={{fontSize:'1.5em', fontWeight:'700'}}>{projects.length}</div>
+                            <div style={{fontSize:'0.8em', opacity:0.8}}>Projects</div>
+                          </div>
+                          <div style={{background:'var(--surface)', padding:'12px', borderRadius:'12px'}}>
+                            <div style={{fontSize:'1.5em', fontWeight:'700'}}>{documents.length}</div>
+                            <div style={{fontSize:'0.8em', opacity:0.8}}>Documents</div>
+                          </div>
+                        </div>
                       </CompactSection>
                       
-                      <CompactSection title="Writing Progress" icon="▣" >
+                      <CompactSection title="Writing Progress" icon="📈">
                         <ProgressTracker token={token} />
                       </CompactSection>
                       
-                      <CompactSection title="Statistics" icon="◪">
-                        <AdvancedStats token={token} />
-                      </CompactSection>
-                      
-                      <CompactSection title="Analytics Dashboard" icon="▦">
-                        <AnalyticsDashboard token={token} />
-                      </CompactSection>
-                      
-                      <CompactSection title="Fax Services" icon="◯">
-                        <FaxPanel token={token} />
+                      <CompactSection title="Recent Activity" icon="📝">
+                        <div style={{fontSize:'0.9em', color:'var(--text-secondary)'}}>
+                          <div style={{padding:'8px 0', borderBottom:'1px solid var(--glass-border)'}}>
+                            📖 Last read: Ocean's Whisper
+                          </div>
+                          <div style={{padding:'8px 0', borderBottom:'1px solid var(--glass-border)'}}>
+                            ✍️ Recently edited: The Great Adventure
+                          </div>
+                          <div style={{padding:'8px 0'}}>
+                            💡 New ideas: 3 captured today
+                          </div>
+                        </div>
                       </CompactSection>
                     </div>
                   )}
@@ -415,6 +465,11 @@ function App() {
                           </ul>
                         )}
                       </CompactSection>
+                    </div>
+                  )}
+                  {activeTab === 'Library' && (
+                    <div style={{padding:0}}>
+                      <BookLibrary token={token} />
                     </div>
                   )}
                   {activeTab === 'Profile' && (

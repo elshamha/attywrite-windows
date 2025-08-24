@@ -316,3 +316,20 @@ class WritingSession(models.Model):
     
     def __str__(self):
         return f"{self.user.username} - {self.project.title} ({self.start_time})"
+
+
+class UserProfile(models.Model):
+    """User preferences and settings"""
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='writer_profile')
+    show_bookshelf = models.BooleanField(default=True, help_text="Display bookshelf on dashboard")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    
+    def __str__(self):
+        return f"{self.user.username} - Profile"
+    
+    @classmethod
+    def get_or_create_for_user(cls, user):
+        """Get or create profile for a user"""
+        profile, created = cls.objects.get_or_create(user=user)
+        return profile

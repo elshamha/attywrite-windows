@@ -13,17 +13,17 @@ function Login({ onLogin }) {
   // OAuth login handlers
   const handleGoogleLogin = () => {
     // Redirect to Google OAuth
-    window.location.href = 'http://127.0.0.1:8000/accounts/google/login/';
+    window.location.href = 'http://127.0.0.1:8081/accounts/google/login/';
   };
 
   const handleFacebookLogin = () => {
     // Redirect to Facebook OAuth
-    window.location.href = 'http://127.0.0.1:8000/accounts/facebook/login/';
+    window.location.href = 'http://127.0.0.1:8081/accounts/facebook/login/';
   };
 
   // Fetch CSRF token on component mount
   useEffect(() => {
-    fetch('http://127.0.0.1:8000/api/csrf/', {
+    fetch('http://127.0.0.1:8081/api/csrf/', {
       credentials: 'include'
     })
       .then(response => response.json())
@@ -40,7 +40,7 @@ function Login({ onLogin }) {
     setError(null);
     try {
       // Try real backend first
-      const response = await fetch('http://127.0.0.1:8000/api/token/', {
+      const response = await fetch('http://127.0.0.1:8081/api/token/', {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',

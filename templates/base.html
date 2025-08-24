@@ -26,10 +26,6 @@
             --ethereal-aurora: linear-gradient(135deg, #00c9ff 0%, #92fe9d 100%);
             --ethereal-glass: rgba(255, 255, 255, 0.1);
             --ethereal-glass-border: rgba(255, 255, 255, 0.2);
-            --ethereal-text: #f8fafc;
-            --ethereal-text-secondary: #e2e8f0;
-            --ethereal-text-muted: rgba(248, 250, 252, 0.7);
-            --ethereal-text-accent: #a5f3fc;
             --ethereal-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
             --ethereal-shadow-hover: 0 15px 45px rgba(0, 0, 0, 0.15);
         }
@@ -46,13 +42,13 @@
         }
 
         /* Global Text Color Override */
-        *, h1, h2, h3, h4, h5, h6, p, span, div, a, li, td, th, label, small, strong, em, .text-muted {
+        *, h1, h2, h3, h4, h5, h6, p, span, div, a, li, td, th, label, small, strong, em, .text-muted, i {
             color: #ffffff !important;
             font-family: 'Lora', Georgia, serif;
         }
 
         /* Numbers and stats styling */
-        .stat-number, .badge, .btn, .form-control, .card-text {
+        .stat-number, .badge, .btn, .form-control, .card-text, .fas, .far, .fab {
             color: #ffffff !important;
         }
 
@@ -210,7 +206,7 @@
             font-family: 'Lora', serif;
             font-weight: 700;
             font-size: 1.5rem;
-            color: var(--ethereal-text) !important;
+            color: #ffffff !important;
             text-shadow: 0 2px 4px rgba(0,0,0,0.2);
             transition: all 0.3s ease;
         }
@@ -233,7 +229,7 @@
         }
 
         .nav-link {
-            color: var(--ethereal-text-muted) !important;
+            color: #ffffff !important;
             font-weight: 500;
             padding: 0.75rem 1rem !important;
             border-radius: 15px;
@@ -497,7 +493,6 @@
         }
 
         .btn-outline-primary:hover {
-            background: rgba(255, 255, 255, 0.2);
             transform: translateY(-2px);
             color: var(--ethereal-text);
         }
@@ -592,12 +587,12 @@
 
         /* Link Styling */
         a {
-            color: #4facfe;
+            color: #ffffff !important;
             transition: color 0.3s ease;
         }
 
         a:hover {
-            color: #00f2fe;
+            color: #ffffff !important;
         }
 
         /* Custom Scrollbar */
@@ -746,7 +741,9 @@
                                 <i class="fas fa-user-circle me-2"></i>{{ user.username }}
                             </h6></li>
                             <li><hr class="dropdown-divider"></li>
-                            {# My Library removed from user dropdown #}
+                            <li><a class="dropdown-item" href="{% url 'writer:user_preferences' %}">
+                                <i class="fas fa-cog me-2"></i>Preferences
+                            </a></li>
                             <li><hr class="dropdown-divider"></li>
                             <li>
                                 <form method="post" action="{% url 'logout' %}" style="display:inline;">

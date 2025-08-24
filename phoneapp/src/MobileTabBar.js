@@ -4,7 +4,7 @@ const TABS = [
   { name: 'Home', icon: '◉' },
   { name: 'Projects', icon: '⬢' },
   { name: 'Documents', icon: '⬛' },
-  { name: 'Reminders', icon: '◈' },
+  { name: 'Library', icon: '📚' },
   { name: 'AI', icon: '◇' },
   { name: 'Profile', icon: '⬟' }
 ];

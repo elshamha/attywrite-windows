@@ -21,6 +21,9 @@ urlpatterns = [
     # Dashboard
     path('', views.dashboard, name='dashboard'),
     
+    # Creativity Workshop
+    path('creativity/', views.creativity_workshop, name='creativity_workshop'),
+    
     # Personal Library
     path('library/', views.personal_library, name='personal_library'),
     
@@ -39,6 +42,7 @@ urlpatterns = [
     # Chapters
     path('projects/<int:project_id>/chapters/new/', views.ChapterCreateView.as_view(), name='chapter_create'),
     path('projects/<int:project_id>/editor/', views.chapter_editor, name='chapter_editor'),
+    path('projects/<int:project_id>/reader/', views.book_reader, name='book_reader'),
     path('chapters/<int:pk>/', views.ChapterDetailView.as_view(), name='chapter_detail'),
     path('chapters/<int:pk>/edit/', views.ChapterUpdateView.as_view(), name='chapter_update'),
     path('chapters/<int:pk>/delete/', views.ChapterDeleteView.as_view(), name='chapter_delete'),
@@ -101,6 +105,9 @@ urlpatterns = [
     # Document Collaboration API
     path('documents/<int:document_id>/share/', views.share_document_api, name='share_document_api'),
     path('documents/<int:document_id>/collaborators/', views.get_document_collaborators_api, name='get_document_collaborators_api'),
+    
+    # User Preferences
+    path('preferences/', views.user_preferences, name='user_preferences'),
     
     # Users API
     path('api/users/', api.user_profile, name='users_api'),

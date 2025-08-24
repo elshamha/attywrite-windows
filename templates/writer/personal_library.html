@@ -118,11 +118,6 @@
                                                     <i class="fas fa-ellipsis-v ethereal-text-muted fs-5"></i>
                                                 </button>
                                                 <ul class="dropdown-menu ethereal-dropdown">
-                                                    {% if project.pk %}
-                                                    <li><a class="dropdown-item ethereal-dropdown-item" href="{% url 'writer:chapter_editor' project.pk %}">
-                                                        <i class="fas fa-edit me-2"></i> Open Editor
-                                                    </a></li>
-                                                    {% endif %}
                                                     <li><a class="dropdown-item ethereal-dropdown-item" href="{% url 'writer:project_detail' project.pk %}">
                                                         <i class="fas fa-info-circle me-2"></i> Project Details
                                                     </a></li>

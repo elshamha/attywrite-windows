@@ -3,7 +3,7 @@ from django.contrib.auth.models import User
 from django.db import models
 import os
 from .models import (Document, Project, Chapter, AIAssistanceRequest, 
-                    Character, ImportedDocument, ProjectCollaborator, WritingTheme)
+                    Character, ImportedDocument, ProjectCollaborator, WritingTheme, UserProfile)
 
 
 class DocumentForm(forms.ModelForm):
@@ -349,3 +349,19 @@ class AIAssistanceForm(forms.ModelForm):
                 'placeholder': 'Additional instructions or context...'
             })
         }
+
+
+class UserPreferencesForm(forms.ModelForm):
+    class Meta:
+        model = UserProfile
+        fields = ['show_bookshelf']
+        widgets = {
+            'show_bookshelf': forms.CheckboxInput(attrs={
+                'class': 'form-check-input'
+            })
+        }
+        
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['show_bookshelf'].label = 'Show bookshelf on dashboard'
+        self.fields['show_bookshelf'].help_text = 'Display your projects as books on a virtual bookshelf'

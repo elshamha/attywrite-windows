@@ -1,0 +1,14 @@
+runtime: python310
+
+entrypoint: gunicorn -b :$PORT atticus_writer.wsgi
+
+env_variables:
+  DJANGO_SETTINGS_MODULE: "atticus_writer.settings"
+  DB_USER: "postgres"
+  DB_PASSWORD: "AtticusWriter2024!"
+  DB_NAME: "atticus_writer"
+  DEBUG: "False"
+  SECRET_KEY: "your-production-secret-key-here"
+
+beta_settings:
+  cloud_sql_instances: device-streaming-8e17d269:us-central1:atticus-db

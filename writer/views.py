@@ -22,9 +22,9 @@ from django.conf import settings
 
 from .models import (Document, Project, Chapter, AIAssistanceRequest, Character, 
                     ImportedDocument, ProjectCollaborator, WritingTheme, 
-                    PersonalLibrary, WritingSession)
+                    PersonalLibrary, WritingSession, UserProfile)
 from .forms import (DocumentForm, ProjectForm, ChapterForm, AIAssistanceForm, 
-                   CharacterForm, ImportDocumentForm, CollaboratorForm)
+                   CharacterForm, ImportDocumentForm, CollaboratorForm, UserPreferencesForm)
 from .document_parser import extract_text_from_file
 from django.core.paginator import Paginator
 from django.db import IntegrityError
@@ -1340,6 +1340,9 @@ def dashboard(request):
         ).distinct()
     ).count()
     
+    # Get user profile for preferences
+    user_profile = UserProfile.get_or_create_for_user(request.user)
+    
     # Get user projects for compact bookshelf (ordered by most recently updated)
     user_projects = Project.objects.filter(author=request.user).select_related('author').order_by('-updated_at')
     
@@ -1350,8 +1353,19 @@ def dashboard(request):
         'total_words': total_words,
         'total_characters': user_characters,
         'user_projects': user_projects,
+        'user_profile': user_profile,
+        'show_bookshelf': user_profile.show_bookshelf,
     }
     return render(request, 'writer/dashboard.html', context)
+
+
+@login_required
+def creativity_workshop(request):
+    """Creativity workshop for brainstorming and connecting ideas"""
+    context = {
+        'user': request.user,
+    }
+    return render(request, 'writer/creativity_workshop.html', context)
 
 
 # Format & Export Views
@@ -1966,6 +1980,53 @@ def users_api(request):
         for user in users
     ]
     return JsonResponse(data, safe=False)
+
+
+@login_required
+def user_preferences(request):
+    """User preferences page"""
+    profile = UserProfile.get_or_create_for_user(request.user)
+    
+    if request.method == 'POST':
+        form = UserPreferencesForm(request.POST, instance=profile)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Preferences updated successfully!')
+            return redirect('writer:user_preferences')
+    else:
+        form = UserPreferencesForm(instance=profile)
+    
+    return render(request, 'writer/user_preferences.html', {
+        'form': form,
+        'profile': profile
+    })
+
+
+@login_required
+def book_reader(request, project_id):
+    """Book reader view - displays project content as a formatted ebook"""
+    project = get_object_or_404(Project, pk=project_id)
+    
+    # Check if user can access this project
+    if project.author != request.user and not project.collaborators.filter(id=request.user.id).exists():
+        messages.error(request, "You don't have permission to read this project.")
+        return redirect('writer:dashboard')
+    
+    # Get all chapters ordered by their position
+    chapters = project.chapters.all().order_by('order')
+    
+    # Calculate reading statistics
+    total_words = sum(chapter.word_count for chapter in chapters)
+    total_pages = max(1, total_words // 250)  # Estimate 250 words per page
+    
+    context = {
+        'project': project,
+        'chapters': chapters,
+        'total_words': total_words,
+        'total_pages': total_pages,
+    }
+    
+    return render(request, 'writer/book_reader.html', context)
 
 
 

@@ -94,9 +94,15 @@ const HomeScreen = ({ navigation }) => {
               <Text style={styles.greeting}>Welcome back,</Text>
               <Text style={styles.userName}>{user?.first_name || user?.username || 'Writer'}</Text>
             </View>
-            <TouchableOpacity style={styles.profileButton} onPress={() => navigation.navigate('Profile')}>
-              <Ionicons name="person-circle-outline" size={40} color="#4A90E2" />
-            </TouchableOpacity>
+            <View style={styles.headerActions}>
+              <TouchableOpacity style={styles.logoutButton} onPress={logout}>
+                <Ionicons name="log-out-outline" size={24} color="#E74C3C" />
+                <Text style={styles.logoutText}>Logout</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.profileButton} onPress={() => navigation.navigate('Profile')}>
+                <Ionicons name="person-circle-outline" size={40} color="#4A90E2" />
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
 
@@ -182,6 +188,27 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#2C3E50',
     marginTop: 4,
+  },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 15,
+  },
+  logoutButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#FFF5F5',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: '#E74C3C',
+  },
+  logoutText: {
+    fontSize: 14,
+    color: '#E74C3C',
+    fontWeight: '600',
+    marginLeft: 6,
   },
   profileButton: {
     padding: 5,

@@ -1,0 +1,6 @@
+<step title="Incoming Request" date="2025-08-24T12:49:22.282" instance="a48454" url="/logstream" method="GET" type="request" pid="770,1,16" Host="webdream-app.scm.azurewebsites.net" User-Agent="AZURECLI/2.76.0 (HOMEBREW)" Accept-Encoding="identity" Authorization="Bea..." x-ms-client-request-id="aa40b2f2-80e8-11f0-897a-b605df208bca" X-ARR-LOG-ID="aa40b2f2-80e8-11f0-897a-b605df208bca" CLIENT-IP="69.248.1.64:52454" X-SITE-DEPLOYMENT-ID="webdream-app" WAS-DEFAULT-HOSTNAME="webdream-app.scm.azurewebsites.net" X-Forwarded-Proto="https" X-AppService-Proto="https" X-Forwarded-TlsVersion="1.3" X-WAWS-Unencoded-URL="/logstream" X-Client-IP="69.248.1.64" X-Client-Port="52454" >
+  <step title="Cleanup Xml Logs" date="2025-08-24T12:49:22.295" /><!-- duration: 7ms -->
+  <step title="LogStreamHandlerMiddleware.Invoke" date="2025-08-24T12:49:22.311" /><!-- duration: 120ms -->
+  <step title="Error occurred" date="2025-08-24T13:02:22.526" type="error" text="LogStreamManager: ProcessRequest end" /><!-- duration: 20ms -->
+  <step title="Outgoing response" date="2025-08-24T13:02:22.586" type="response" statusCode="200" statusText="OK" /><!-- duration: 12ms -->
+</step><!-- duration: 780327ms -->

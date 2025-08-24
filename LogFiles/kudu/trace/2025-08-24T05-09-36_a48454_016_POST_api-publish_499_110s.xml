@@ -1,0 +1,21 @@
+<step title="Incoming Request" date="2025-08-24T05:09:36.549" instance="a48454" url="/api/publish?type=zip" method="POST" type="request" pid="773,1,44" Accept="*/*" Host="webdream-app.scm.azurewebsites.net" User-Agent="AZURECLI/2.76.0 (HOMEBREW)" Accept-Encoding="gzip, deflate" Authorization="Bea..." Cache-Control="no-cache" Content-Type="application/octet-stream" Cookie="ARRAffinity=a48454cf57d2a907cb3910051e3c0d12fec0cae297a0cb38a3b98e78ce776302; ARRAffinitySameSite=a48454cf57d2a907cb3910051e3c0d12fec0cae297a0cb38a3b98e78ce776302" Content-Length="858825751" x-ms-client-request-id="7e44104e-80a8-11f0-9396-b605df208bca" x-ms-artifact-checksum="0fbd6fae966f21ec428d0ed85d2422734e6b5387e0d30ee6da2fed72cab90ef6" X-ARR-LOG-ID="7e44104e-80a8-11f0-9396-b605df208bca" CLIENT-IP="69.248.1.64:50566" X-SITE-DEPLOYMENT-ID="webdream-app" WAS-DEFAULT-HOSTNAME="webdream-app.scm.azurewebsites.net" X-Forwarded-Proto="https" X-AppService-Proto="https" X-Forwarded-TlsVersion="1.3" X-WAWS-Unencoded-URL="/api/publish?type=zip" X-Client-IP="69.248.1.64" X-Client-Port="50566" >
+  <step title="OneDeploy" date="2025-08-24T05:09:36.736" >
+    <step title="None repository commit" date="2025-08-24T05:09:36.767" >
+      <step title="Commit id: 3d5e61e6-efa5-4592-a8e2-cd7a26d4387d" date="2025-08-24T05:09:36.778" Message="N/A" AuthorName="N/A" AuthorEmail="N/A" /><!-- duration: 4ms -->
+    </step><!-- duration: 18ms -->
+    <step title="Starting PushDeployAsync" date="2025-08-24T05:09:36.789" /><!-- duration: 4ms -->
+    <step title="Writing artifact to /tmp/zipdeploy/5f22e3f2-c11f-49ad-b04c-6fadc55e8498.zip" date="2025-08-24T05:09:36.850" >
+      <step title="Writing multipart request body to /tmp/zipdeploy/5f22e3f2-c11f-49ad-b04c-6fadc55e8498.zip" date="2025-08-24T05:09:36.861" /><!-- duration: 27ms -->
+      <step title="Error occurred" date="2025-08-24T05:11:20.790" type="error" text="Exception in copying zip file to temp path. Exception: Microsoft.AspNetCore.Server.Kestrel.Core.BadHttpRequestException: Unexpected end of request content.
+   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.Http1ContentLengthMessageBody.ReadAsyncInternal(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)
+   at System.IO.Pipelines.PipeReader.CopyToAsyncCore[TStream](TStream destination, Func`4 writeAsync, CancellationToken cancellationToken)
+   at Kudu.Services.Deployment.PushDeploymentController.CopyZipFromRequestBody(String artifactTempPath, ITracer tracer) in /tmp/KuduLite/Kudu.Services/Deployment/PushDeploymentController.cs:line 1473: Unexpected end of request content." stackTrace="   at Microsoft.AspNetCore.Server.Kestrel.Core.Internal.Http.Http1ContentLengthMessageBody.ReadAsyncInternal(CancellationToken cancellationToken)
+   at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)
+   at System.IO.Pipelines.PipeReader.CopyToAsyncCore[TStream](TStream destination, Func`4 writeAsync, CancellationToken cancellationToken)
+   at Kudu.Services.Deployment.PushDeploymentController.CopyZipFromRequestBody(String artifactTempPath, ITracer tracer) in /tmp/KuduLite/Kudu.Services/Deployment/PushDeploymentController.cs:line 1473" /><!-- duration: 12ms -->
+    </step><!-- duration: 109668ms -->
+    <step title="Error occurred" date="2025-08-24T05:11:26.530" type="error" text="Request was Aborted. Deployment was cancelled" /><!-- duration: 3ms -->
+  </step><!-- duration: 109805ms -->
+  <step title="Outgoing response" date="2025-08-24T05:11:26.565" type="response" statusCode="499" statusText="499" /><!-- duration: 13ms -->
+</step><!-- duration: 110035ms -->

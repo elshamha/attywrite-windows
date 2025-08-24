@@ -1,0 +1,3 @@
+<step title="LogStreamManager: Dispose() called" date="2025-08-24T13:02:22.646" instance="a48454" >
+  <step title="Cleanup Xml Logs" date="2025-08-24T13:02:22.658" /><!-- duration: 20ms -->
+</step><!-- duration: 63ms -->

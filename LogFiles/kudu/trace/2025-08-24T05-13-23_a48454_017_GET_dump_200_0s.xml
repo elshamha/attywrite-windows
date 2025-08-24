@@ -1,0 +1,4 @@
+<step title="Incoming Request" date="2025-08-24T05:13:23.699" instance="a48454" url="/dump" method="GET" type="request" pid="773,1,47" Host="webdream-app.scm.azurewebsites.net" User-Agent="AZURECLI/2.76.0 (HOMEBREW)" Accept-Encoding="identity" Authorization="Bea..." x-ms-client-request-id="0c537348-80a9-11f0-b4d6-b605df208bca" X-ARR-LOG-ID="0c537348-80a9-11f0-b4d6-b605df208bca" CLIENT-IP="69.248.1.64:50738" X-SITE-DEPLOYMENT-ID="webdream-app" WAS-DEFAULT-HOSTNAME="webdream-app.scm.azurewebsites.net" X-Forwarded-Proto="https" X-AppService-Proto="https" X-Forwarded-TlsVersion="1.3" X-WAWS-Unencoded-URL="/dump" X-Client-IP="69.248.1.64" X-Client-Port="50738" >
+  <step title="Cleanup Xml Logs" date="2025-08-24T05:13:23.706" /><!-- duration: 37ms -->
+  <step title="Outgoing response" date="2025-08-24T05:13:23.944" type="response" statusCode="200" statusText="OK" /><!-- duration: 21ms -->
+</step><!-- duration: 270ms -->

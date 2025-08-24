@@ -24,7 +24,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-)725054@5r4k%g-q7h6@p=5c5&&mmv!wf%9ek&f7tukp_uae!%')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
+DEBUG = True  # Temporarily enabled for CSRF debugging
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', 'elshamha.pythonanywhere.com', 'device-streaming-8e17d269.ue.r.appspot.com', 'webdream-app.azurewebsites.net']
 
@@ -202,6 +202,9 @@ CSRF_TRUSTED_ORIGINS = [
     "http://localhost:8000",
     "http://127.0.0.1:8000",
 ]
+CSRF_COOKIE_SECURE = True  # Always secure for HTTPS deployments
+CSRF_COOKIE_SAMESITE = 'Lax'
+CSRF_USE_SESSIONS = False
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_HEADERS = [
     'accept',

@@ -188,9 +188,14 @@ SIMPLE_JWT = {
 CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
-    "http://localhost:3001",
+    "http://localhost:3001", 
     "http://127.0.0.1:3000",
     "http://127.0.0.1:3001",
+    "http://localhost:8081",  # Expo development server
+    "http://127.0.0.1:8081",  # Expo development server
+    "exp://localhost:8081",   # Expo dev URL
+    "http://localhost:8001",  # Updated Django dev server
+    "http://127.0.0.1:8001",  # Updated Django dev server
     # Add your frontend URLs here
 ]
 

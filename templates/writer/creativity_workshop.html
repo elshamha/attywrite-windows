@@ -260,6 +260,89 @@ body {
     box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
 }
 
+.idea-dropdown {
+    width: 70%;
+    padding: 0.75rem;
+    border: 2px solid #e0e7ff;
+    border-radius: 8px;
+    background: white;
+    color: #333;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.idea-dropdown:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.random-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-left: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.random-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.selected-idea {
+    background: linear-gradient(135deg, #f8f9ff 0%, #e8f2ff 100%);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 2px solid #d1d9ff;
+    animation: fadeIn 0.5s ease;
+}
+
+.idea-content h4 {
+    color: #000000;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 0 0 1rem 0;
+}
+
+.idea-content p {
+    color: #1a1a1a;
+    line-height: 1.6;
+    margin: 0 0 1.5rem 0;
+}
+
+.add-to-notes-btn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.add-to-notes-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 @media (max-width: 768px) {
     .workshop-grid {
         grid-template-columns: 1fr;
@@ -288,24 +371,29 @@ body {
                 <div class="section-icon">👥</div>
                 <h2 class="section-title">Character Sparks</h2>
             </div>
-            <ul class="idea-list" id="character-ideas">
-                <li class="idea-item" onclick="addToNotes(this)">
-                    <h4>The Reluctant Hero</h4>
-                    <p>Someone who discovers they have a special ability but wants nothing to do with the responsibility that comes with it.</p>
-                </li>
-                <li class="idea-item" onclick="addToNotes(this)">
-                    <h4>The Memory Keeper</h4>
-                    <p>A character who can absorb and experience other people's memories, but struggles with what's real and what's borrowed.</p>
-                </li>
-                <li class="idea-item" onclick="addToNotes(this)">
-                    <h4>The Time Librarian</h4>
-                    <p>Someone who works in a library where books contain actual moments from history that readers can experience.</p>
-                </li>
-                <li class="idea-item" onclick="addToNotes(this)">
-                    <h4>The Shadow Photographer</h4>
-                    <p>A photographer whose camera captures not just images, but the emotions and secrets of their subjects.</p>
-                </li>
-            </ul>
+            <div style="margin-bottom: 1rem;">
+                <select class="idea-dropdown" id="character-dropdown" onchange="showSelectedIdea('character')">
+                    <option value="">Select a character spark...</option>
+                    <option value="reluctant-hero">The Reluctant Hero</option>
+                    <option value="memory-keeper">The Memory Keeper</option>
+                    <option value="time-librarian">The Time Librarian</option>
+                    <option value="shadow-photographer">The Shadow Photographer</option>
+                    <option value="dream-weaver">The Dream Weaver</option>
+                    <option value="voice-thief">The Voice Thief</option>
+                    <option value="emotion-detective">The Emotion Detective</option>
+                    <option value="probability-calculator">The Probability Calculator</option>
+                    <option value="forgotten-guardian">The Forgotten Guardian</option>
+                    <option value="reverse-prophet">The Reverse Prophet</option>
+                </select>
+                <button class="random-btn" onclick="selectRandomIdea('character')">🎲 Random</button>
+            </div>
+            <div class="selected-idea" id="character-display" style="display: none;">
+                <div class="idea-content">
+                    <h4 id="character-title"></h4>
+                    <p id="character-description"></p>
+                    <button class="add-to-notes-btn" onclick="addCurrentToNotes('character')">Add to Notes</button>
+                </div>
+            </div>
         </div>
 
         <!-- Plot Ideas Section -->
@@ -314,24 +402,29 @@ body {
                 <div class="section-icon">📖</div>
                 <h2 class="section-title">Plot Twists</h2>
             </div>
-            <ul class="idea-list" id="plot-ideas">
-                <li class="idea-item" onclick="addToNotes(this)">
-                    <h4>The False Memory</h4>
-                    <p>The protagonist's entire quest is based on a memory that was artificially implanted. The real story begins when they discover the truth.</p>
-                </li>
-                <li class="idea-item" onclick="addToNotes(this)">
-                    <h4>The Reverse Timeline</h4>
-                    <p>Each chapter moves backward in time, slowly revealing how the "ending" became inevitable from the very beginning.</p>
-                </li>
-                <li class="idea-item" onclick="addToNotes(this)">
-                    <h4>The Parallel Lives</h4>
-                    <p>Two characters living separate lives slowly realize they're actually the same person experiencing different dimensions.</p>
-                </li>
-                <li class="idea-item" onclick="addToNotes(this)">
-                    <h4>The Unreliable Narrator's Truth</h4>
-                    <p>The story everyone thinks is a delusion turns out to be the only accurate account of what really happened.</p>
-                </li>
-            </ul>
+            <div style="margin-bottom: 1rem;">
+                <select class="idea-dropdown" id="plot-dropdown" onchange="showSelectedIdea('plot')">
+                    <option value="">Select a plot twist...</option>
+                    <option value="false-memory">The False Memory</option>
+                    <option value="reverse-timeline">The Reverse Timeline</option>
+                    <option value="parallel-lives">The Parallel Lives</option>
+                    <option value="unreliable-narrator">The Unreliable Narrator's Truth</option>
+                    <option value="hidden-identity">The Hidden Identity</option>
+                    <option value="time-loop">The Breaking Time Loop</option>
+                    <option value="simulation-reality">The Simulation Within Reality</option>
+                    <option value="enemy-ally">The Enemy Was the Ally</option>
+                    <option value="dead-narrator">The Dead Narrator</option>
+                    <option value="future-past">The Future Affecting the Past</option>
+                </select>
+                <button class="random-btn" onclick="selectRandomIdea('plot')">🎲 Random</button>
+            </div>
+            <div class="selected-idea" id="plot-display" style="display: none;">
+                <div class="idea-content">
+                    <h4 id="plot-title"></h4>
+                    <p id="plot-description"></p>
+                    <button class="add-to-notes-btn" onclick="addCurrentToNotes('plot')">Add to Notes</button>
+                </div>
+            </div>
         </div>
 
         <!-- Clues & Mysteries Section -->
@@ -340,24 +433,29 @@ body {
                 <div class="section-icon">🔍</div>
                 <h2 class="section-title">Mystery Elements</h2>
             </div>
-            <ul class="idea-list" id="mystery-ideas">
-                <li class="idea-item" onclick="addToNotes(this)">
-                    <h4>The Locked Room</h4>
-                    <p>A room that can only be opened from the inside, but no one is there when it's finally accessed.</p>
-                </li>
-                <li class="idea-item" onclick="addToNotes(this)">
-                    <h4>The Shifting Message</h4>
-                    <p>A note that says different things each time someone reads it, but only the protagonist notices the changes.</p>
-                </li>
-                <li class="idea-item" onclick="addToNotes(this)">
-                    <h4>The Echo Pattern</h4>
-                    <p>Events that happened 100 years ago are repeating exactly, down to the smallest details.</p>
-                </li>
-                <li class="idea-item" onclick="addToNotes(this)">
-                    <h4>The Missing Day</h4>
-                    <p>Everyone in town has lost the same 24-hour period from their memory, except for one person who wasn't there.</p>
-                </li>
-            </ul>
+            <div style="margin-bottom: 1rem;">
+                <select class="idea-dropdown" id="mystery-dropdown" onchange="showSelectedIdea('mystery')">
+                    <option value="">Select a mystery element...</option>
+                    <option value="locked-room">The Locked Room</option>
+                    <option value="shifting-message">The Shifting Message</option>
+                    <option value="echo-pattern">The Echo Pattern</option>
+                    <option value="missing-day">The Missing Day</option>
+                    <option value="invisible-witness">The Invisible Witness</option>
+                    <option value="backward-clues">The Backward Clues</option>
+                    <option value="phantom-evidence">The Phantom Evidence</option>
+                    <option value="collective-amnesia">The Collective Amnesia</option>
+                    <option value="impossible-alibi">The Impossible Alibi</option>
+                    <option value="living-crime-scene">The Living Crime Scene</option>
+                </select>
+                <button class="random-btn" onclick="selectRandomIdea('mystery')">🎲 Random</button>
+            </div>
+            <div class="selected-idea" id="mystery-display" style="display: none;">
+                <div class="idea-content">
+                    <h4 id="mystery-title"></h4>
+                    <p id="mystery-description"></p>
+                    <button class="add-to-notes-btn" onclick="addCurrentToNotes('mystery')">Add to Notes</button>
+                </div>
+            </div>
         </div>
 
         <!-- Writing Prompts Section -->
@@ -366,24 +464,29 @@ body {
                 <div class="section-icon">💡</div>
                 <h2 class="section-title">Writing Prompts</h2>
             </div>
-            <ul class="idea-list" id="prompt-ideas">
-                <li class="idea-item" onclick="addToNotes(this)">
-                    <h4>"What if gravity worked backwards for one person?"</h4>
-                    <p>Explore the practical and emotional challenges of being the only one affected by reverse gravity.</p>
-                </li>
-                <li class="idea-item" onclick="addToNotes(this)">
-                    <h4>"The last bookstore on Earth..."</h4>
-                    <p>In a world where all text has gone digital, one bookstore holds secrets that can't be digitized.</p>
-                </li>
-                <li class="idea-item" onclick="addToNotes(this)">
-                    <h4>"Every door leads to a different decade"</h4>
-                    <p>A house where each room exists in a different time period, and someone is trapped inside.</p>
-                </li>
-                <li class="idea-item" onclick="addToNotes(this)">
-                    <h4>"Colors start disappearing one by one"</h4>
-                    <p>A world where colors are vanishing from reality, and a painter might be the only one who can save them.</p>
-                </li>
-            </ul>
+            <div style="margin-bottom: 1rem;">
+                <select class="idea-dropdown" id="prompt-dropdown" onchange="showSelectedIdea('prompt')">
+                    <option value="">Select a writing prompt...</option>
+                    <option value="reverse-gravity">What if gravity worked backwards for one person?</option>
+                    <option value="last-bookstore">The last bookstore on Earth...</option>
+                    <option value="time-doors">Every door leads to a different decade</option>
+                    <option value="disappearing-colors">Colors start disappearing one by one</option>
+                    <option value="emotion-weather">Weather changes based on collective human emotions</option>
+                    <option value="memory-museum">A museum where you can walk through other people's memories</option>
+                    <option value="sound-colors">In this world, people see sounds as colors</option>
+                    <option value="dream-architects">Professional dream architects design custom dreams</option>
+                    <option value="forgotten-language">You discover a language that makes reality change when spoken</option>
+                    <option value="shadow-realm">Shadows have their own parallel world with its own rules</option>
+                </select>
+                <button class="random-btn" onclick="selectRandomIdea('prompt')">🎲 Random</button>
+            </div>
+            <div class="selected-idea" id="prompt-display" style="display: none;">
+                <div class="idea-content">
+                    <h4 id="prompt-title"></h4>
+                    <p id="prompt-description"></p>
+                    <button class="add-to-notes-btn" onclick="addCurrentToNotes('prompt')">Add to Notes</button>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -443,6 +546,232 @@ Remember: There are no bad ideas in brainstorming!"></textarea>
 <script>
 let nodeCounter = 0;
 let connections = [];
+
+// Data for all the dropdown options
+const ideaData = {
+    character: {
+        'reluctant-hero': {
+            title: 'The Reluctant Hero',
+            description: 'Someone who discovers they have a special ability but wants nothing to do with the responsibility that comes with it.'
+        },
+        'memory-keeper': {
+            title: 'The Memory Keeper',
+            description: 'A character who can absorb and experience other people\'s memories, but struggles with what\'s real and what\'s borrowed.'
+        },
+        'time-librarian': {
+            title: 'The Time Librarian',
+            description: 'Someone who works in a library where books contain actual moments from history that readers can experience.'
+        },
+        'shadow-photographer': {
+            title: 'The Shadow Photographer',
+            description: 'A photographer whose camera captures not just images, but the emotions and secrets of their subjects.'
+        },
+        'dream-weaver': {
+            title: 'The Dream Weaver',
+            description: 'A character who can enter and manipulate dreams, but risks losing themselves in the subconscious world.'
+        },
+        'voice-thief': {
+            title: 'The Voice Thief',
+            description: 'Someone who can steal and replicate voices, but each theft takes away a piece of their own identity.'
+        },
+        'emotion-detective': {
+            title: 'The Emotion Detective',
+            description: 'A detective who can sense the emotional residue left behind at crime scenes and uses it to solve cases.'
+        },
+        'probability-calculator': {
+            title: 'The Probability Calculator',
+            description: 'A person who can see the percentage likelihood of any event happening, but cannot control or change these outcomes.'
+        },
+        'forgotten-guardian': {
+            title: 'The Forgotten Guardian',
+            description: 'An ancient protector whose purpose has been erased from history, now trying to remember their mission.'
+        },
+        'reverse-prophet': {
+            title: 'The Reverse Prophet',
+            description: 'Someone who can only see the past clearly when they look forward, and the future when they look back.'
+        }
+    },
+    plot: {
+        'false-memory': {
+            title: 'The False Memory',
+            description: 'The protagonist\'s entire quest is based on a memory that was artificially implanted. The real story begins when they discover the truth.'
+        },
+        'reverse-timeline': {
+            title: 'The Reverse Timeline',
+            description: 'Each chapter moves backward in time, slowly revealing how the "ending" became inevitable from the very beginning.'
+        },
+        'parallel-lives': {
+            title: 'The Parallel Lives',
+            description: 'Two characters living separate lives slowly realize they\'re actually the same person experiencing different dimensions.'
+        },
+        'unreliable-narrator': {
+            title: 'The Unreliable Narrator\'s Truth',
+            description: 'The story everyone thinks is a delusion turns out to be the only accurate account of what really happened.'
+        },
+        'hidden-identity': {
+            title: 'The Hidden Identity',
+            description: 'The main character has been living a completely fabricated life, and their real identity would change everything.'
+        },
+        'time-loop': {
+            title: 'The Breaking Time Loop',
+            description: 'Characters discover they\'ve been trapped in a time loop, but breaking free requires them to make the worst possible choice.'
+        },
+        'simulation-reality': {
+            title: 'The Simulation Within Reality',
+            description: 'What seemed like the real world turns out to be a simulation, but the simulated world was actually more real than reality.'
+        },
+        'enemy-ally': {
+            title: 'The Enemy Was the Ally',
+            description: 'The person who seemed to be working against the protagonist was actually orchestrating everything to help them.'
+        },
+        'dead-narrator': {
+            title: 'The Dead Narrator',
+            description: 'The narrator has been dead all along, and the story is their final message or unfinished business.'
+        },
+        'future-past': {
+            title: 'The Future Affecting the Past',
+            description: 'Actions taken in the story\'s present are actually changing past events that already happened.'
+        }
+    },
+    mystery: {
+        'locked-room': {
+            title: 'The Locked Room',
+            description: 'A room that can only be opened from the inside, but no one is there when it\'s finally accessed.'
+        },
+        'shifting-message': {
+            title: 'The Shifting Message',
+            description: 'A note that says different things each time someone reads it, but only the protagonist notices the changes.'
+        },
+        'echo-pattern': {
+            title: 'The Echo Pattern',
+            description: 'Events that happened 100 years ago are repeating exactly, down to the smallest details.'
+        },
+        'missing-day': {
+            title: 'The Missing Day',
+            description: 'Everyone in town has lost the same 24-hour period from their memory, except for one person who wasn\'t there.'
+        },
+        'invisible-witness': {
+            title: 'The Invisible Witness',
+            description: 'Someone saw the crime happen, but they exist in a way that makes them unable to testify or be believed.'
+        },
+        'backward-clues': {
+            title: 'The Backward Clues',
+            description: 'All the evidence points to events that haven\'t happened yet, creating a mystery that solves itself in reverse.'
+        },
+        'phantom-evidence': {
+            title: 'The Phantom Evidence',
+            description: 'Evidence keeps appearing and disappearing from the crime scene, but only certain people can see it when it\'s there.'
+        },
+        'collective-amnesia': {
+            title: 'The Collective Amnesia',
+            description: 'An entire community has forgotten something crucial, and the only clues are in their subconscious behaviors.'
+        },
+        'impossible-alibi': {
+            title: 'The Impossible Alibi',
+            description: 'The suspect has an alibi that\'s physically impossible, but it\'s completely true and verifiable.'
+        },
+        'living-crime-scene': {
+            title: 'The Living Crime Scene',
+            description: 'The crime scene changes on its own, rearranging evidence and recreating the crime in different ways.'
+        }
+    },
+    prompt: {
+        'reverse-gravity': {
+            title: 'What if gravity worked backwards for one person?',
+            description: 'Explore the practical and emotional challenges of being the only one affected by reverse gravity.'
+        },
+        'last-bookstore': {
+            title: 'The last bookstore on Earth...',
+            description: 'In a world where all text has gone digital, one bookstore holds secrets that can\'t be digitized.'
+        },
+        'time-doors': {
+            title: 'Every door leads to a different decade',
+            description: 'A house where each room exists in a different time period, and someone is trapped inside.'
+        },
+        'disappearing-colors': {
+            title: 'Colors start disappearing one by one',
+            description: 'A world where colors are vanishing from reality, and a painter might be the only one who can save them.'
+        },
+        'emotion-weather': {
+            title: 'Weather changes based on collective human emotions',
+            description: 'In this world, storms represent anger, sunshine shows happiness, and fog appears when people feel lost.'
+        },
+        'memory-museum': {
+            title: 'A museum where you can walk through other people\'s memories',
+            description: 'Visitors can experience pivotal moments from strangers\' lives, but risk getting lost in memories that aren\'t their own.'
+        },
+        'sound-colors': {
+            title: 'In this world, people see sounds as colors',
+            description: 'Music creates beautiful aurora displays, but lies appear as sickly brown clouds that everyone can see.'
+        },
+        'dream-architects': {
+            title: 'Professional dream architects design custom dreams',
+            description: 'In a society where sleep is entertainment, one architect discovers they can trap people in nightmares forever.'
+        },
+        'forgotten-language': {
+            title: 'You discover a language that makes reality change when spoken',
+            description: 'Ancient words have the power to alter physics itself, but each use comes with unpredictable consequences.'
+        },
+        'shadow-realm': {
+            title: 'Shadows have their own parallel world with its own rules',
+            description: 'What happens in the shadow world affects the real world, and some shadows are developing their own consciousness.'
+        }
+    }
+};
+
+function showSelectedIdea(category) {
+    const dropdown = document.getElementById(`${category}-dropdown`);
+    const display = document.getElementById(`${category}-display`);
+    const title = document.getElementById(`${category}-title`);
+    const description = document.getElementById(`${category}-description`);
+    
+    const selectedValue = dropdown.value;
+    
+    if (selectedValue && ideaData[category][selectedValue]) {
+        const idea = ideaData[category][selectedValue];
+        title.textContent = idea.title;
+        description.textContent = idea.description;
+        display.style.display = 'block';
+    } else {
+        display.style.display = 'none';
+    }
+}
+
+function selectRandomIdea(category) {
+    const dropdown = document.getElementById(`${category}-dropdown`);
+    const options = dropdown.getElementsByTagName('option');
+    const validOptions = Array.from(options).slice(1); // Skip the first "Select..." option
+    
+    if (validOptions.length > 0) {
+        const randomOption = validOptions[Math.floor(Math.random() * validOptions.length)];
+        dropdown.value = randomOption.value;
+        showSelectedIdea(category);
+    }
+}
+
+function addCurrentToNotes(category) {
+    const notepad = document.getElementById('creative-notes');
+    const title = document.getElementById(`${category}-title`).textContent;
+    const description = document.getElementById(`${category}-description`).textContent;
+    
+    const categoryEmojis = {
+        character: '👤',
+        plot: '📖',
+        mystery: '🔍',
+        prompt: '💡'
+    };
+    
+    const addition = `\n\n${categoryEmojis[category]} ${title}\n${description}\n`;
+    notepad.value += addition;
+    notepad.scrollTop = notepad.scrollHeight;
+    
+    // Visual feedback
+    const display = document.getElementById(`${category}-display`);
+    display.style.background = 'linear-gradient(135deg, #d6e8ff 0%, #b8d6ff 100%)';
+    setTimeout(() => {
+        display.style.background = 'linear-gradient(135deg, #f8f9ff 0%, #e8f2ff 100%)';
+    }, 500);
+}
 
 function addToNotes(element) {
     const notepad = document.getElementById('creative-notes');

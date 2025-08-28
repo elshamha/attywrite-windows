@@ -1023,8 +1023,39 @@
 </style>
 
 <!-- Include Quill.js -->
-<link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
-<script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+{% load static %}
+<link href="{% static 'js/vendor/quill.snow.css' %}" rel="stylesheet">
+<script src="{% static 'js/vendor/quill.min.js' %}"></script>
+
+<!-- Fallback to CDN if local files fail -->
+<script>
+    window.addEventListener('load', function() {
+        if (typeof Quill === 'undefined') {
+            console.error('CRITICAL: Quill.js is not defined after page load!');
+            const editorDiv = document.getElementById('docs-editor');
+            if (editorDiv) {
+                editorDiv.innerHTML = `
+                    <div style="padding: 40px; text-align: center; background: #fff3cd; border: 2px solid #ff9800; border-radius: 8px; margin: 20px;">
+                        <h3 style="color: #d32f2f; margin-bottom: 20px;">⚠️ Editor Failed to Load</h3>
+                        <p style="color: #666; margin-bottom: 20px;">The text editor couldn't be initialized. This might be due to:</p>
+                        <ul style="text-align: left; display: inline-block; color: #666;">
+                            <li>Internet connection issues</li>
+                            <li>Browser blocking external scripts</li>
+                            <li>Ad blocker interference</li>
+                        </ul>
+                        <p style="margin-top: 20px;">
+                            <button onclick="location.reload()" style="padding: 10px 20px; background: #1a73e8; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                                🔄 Reload Page
+                            </button>
+                        </p>
+                    </div>
+                `;
+            }
+        } else {
+            console.log('Quill.js is loaded and ready!');
+        }
+    });
+</script>
 
 <script>
 // Global variables
@@ -1036,14 +1067,37 @@ let lastSavedContent = '';
 
 // Initialize the editor
 document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM fully loaded, starting Quill initialization...');
+    
     // Check if Quill is loaded
     if (typeof Quill === 'undefined') {
         console.error('Quill.js failed to load from CDN');
-        document.getElementById('docs-editor').innerHTML = '<div style="padding: 20px; color: red; background: white; border: 1px solid red;">Error: Quill.js editor failed to load. Please refresh the page or check your internet connection.</div>';
+        const editorDiv = document.getElementById('docs-editor');
+        if (editorDiv) {
+            editorDiv.innerHTML = '<div style="padding: 20px; color: red; background: white; border: 1px solid red;">Error: Quill.js editor failed to load. Please refresh the page or check your internet connection.</div>';
+        } else {
+            console.error('Editor div #docs-editor not found!');
+        }
+        
+        // Try loading Quill from alternative CDN
+        console.log('Attempting to load Quill from alternative source...');
+        const script = document.createElement('script');
+        script.src = 'https://unpkg.com/quill@1.3.6/dist/quill.min.js';
+        script.onload = function() {
+            console.log('Quill loaded from alternative CDN');
+            initializeEditor();
+            setupAutoSave();
+            setupEventListeners();
+            setTimeout(updateWordCount, 500);
+        };
+        script.onerror = function() {
+            console.error('Failed to load Quill from alternative CDN as well');
+        };
+        document.head.appendChild(script);
         return;
     }
     
-    console.log('Quill.js loaded successfully');
+    console.log('Quill.js loaded successfully, version:', Quill.version);
     initializeEditor();
     setupAutoSave();
     setupEventListeners();
@@ -1062,15 +1116,19 @@ function initializeEditor() {
         
         if (!editorElement) {
             console.error('Editor element #docs-editor not found');
+            alert('Error: Editor container not found. Please refresh the page.');
             return;
         }
         
         if (!toolbarElement) {
             console.error('Toolbar element #docs-toolbar not found');
+            alert('Error: Toolbar not found. Please refresh the page.');
             return;
         }
         
         console.log('Elements found, initializing Quill...');
+        console.log('Editor element:', editorElement);
+        console.log('Toolbar element:', toolbarElement);
         
         // Initialize Quill with custom toolbar
         quill = new Quill('#docs-editor', {

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttyWrite - Writer's Web Dream</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="main-nav">
+        <div class="nav-brand">
+            <i class="fas fa-feather-alt"></i>
+            <span>AttyWrite</span>
+        </div>
+        <div class="nav-links">
+            <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                <i class="fas fa-home"></i>
+                Dashboard
+            </a>
+            <a href="#editor" class="nav-link" data-page="editor">
+                <i class="fas fa-edit"></i>
+                Editor
+            </a>
+            <a href="#creativity" class="nav-link" data-page="creativity">
+                <i class="fas fa-lightbulb"></i>
+                Creativity Workshop
+            </a>
+        </div>
+    </nav>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page active">
+        <div class="writer-dashboard">
+            <!-- Header -->
+            <div class="writer-header">
+                <div class="container-fluid">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="writer-title">
+                                <i class="fas fa-feather-alt me-2"></i>
+                                A Writer's Web Dream
+                            </h1>
+                            <p class="writer-subtitle">Your writing sanctuary - accessible anywhere, anytime</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="container-fluid mt-4">
+                <div class="row">
+                    <!-- Recent Documents -->
+                    <div class="col-lg-8">
+                        <!-- My Library Bookshelf -->
+                        <div class="library-section">
+                            <div class="section-header">
+                                <h3><i class="fas fa-book me-2"></i>My Library</h3>
+                                <a href="#" class="view-all-link">View All Projects</a>
+                            </div>
+                            
+                            <div class="bookshelf-compact">
+                                <div class="books-row">
+                                    <div class="book-compact" onclick="openProject(1, 'My First Novel')">
+                                        <div class="book-spine-compact">
+                                            <div class="book-title-compact">My First Novel</div>
+                                            <div class="book-stats">2,450 words</div>
+                                        </div>
+                                    </div>
+                                    <div class="book-compact" onclick="openProject(2, 'Poetry Collection')">
+                                        <div class="book-spine-compact">
+                                            <div class="book-title-compact">Poetry Collection</div>
+                                            <div class="book-stats">1,200 words</div>
+                                        </div>
+                                    </div>
+                                    <div class="book-compact" onclick="openProject(3, 'Short Stories')">
+                                        <div class="book-spine-compact">
+                                            <div class="book-title-compact">Short Stories</div>
+                                            <div class="book-stats">3,800 words</div>
+                                        </div>
+                                    </div>
+                                    <!-- Add new project slot -->
+                                    <div class="book-compact new-project" onclick="createNewProject()">
+                                        <div class="book-spine-compact new">
+                                            <i class="fas fa-plus"></i>
+                                            <span>New Project</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Links Section -->
+                        <div class="quick-links-section mt-4">
+                            <div class="section-header">
+                                <h3><i class="fas fa-bolt me-2"></i>Quick Actions</h3>
+                            </div>
+                            
+                            <div class="quick-links-grid">
+                                <a href="#editor" class="quick-link-card new-document" data-page="editor">
+                                    <div class="quick-link-icon">
+                                        <i class="fas fa-plus"></i>
+                                    </div>
+                                    <div class="quick-link-content">
+                                        <h4>New Document</h4>
+                                        <p>Start writing a new document</p>
+                                    </div>
+                                </a>
+                                
+                                <a href="#creativity" class="quick-link-card creativity" data-page="creativity">
+                                    <div class="quick-link-icon">
+                                        <i class="fas fa-lightbulb"></i>
+                                    </div>
+                                    <div class="quick-link-content">
+                                        <h4>Creativity Workshop</h4>
+                                        <p>Brainstorm ideas and connect concepts</p>
+                                    </div>
+                                </a>
+                                
+                                <a href="#" class="quick-link-card new-project">
+                                    <div class="quick-link-icon">
+                                        <i class="fas fa-folder-plus"></i>
+                                    </div>
+                                    <div class="quick-link-content">
+                                        <h4>New Project</h4>
+                                        <p>Create a new writing project</p>
+                                    </div>
+                                </a>
+                                
+                                <a href="#" class="quick-link-card import">
+                                    <div class="quick-link-icon">
+                                        <i class="fas fa-file-import"></i>
+                                    </div>
+                                    <div class="quick-link-content">
+                                        <h4>Import Document</h4>
+                                        <p>Upload and import existing files</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Recent Documents -->
+                        <div class="recent-documents mt-4">
+                            <div class="section-header">
+                                <h3><i class="fas fa-history me-2"></i>Recent Documents</h3>
+                            </div>
+                            
+                            <div class="documents-grid">
+                                <div class="document-card" onclick="openDocument(1)">
+                                    <div class="document-icon">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <div class="document-info">
+                                        <h4>Chapter 1: The Beginning</h4>
+                                        <p>It was a dark and stormy night when everything changed...</p>
+                                        <div class="document-meta">
+                                            <span>1,250 words</span>
+                                            <span>2 hours ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="document-card" onclick="openDocument(2)">
+                                    <div class="document-icon">
+                                        <i class="fas fa-file-alt"></i>
+                                    </div>
+                                    <div class="document-info">
+                                        <h4>Character Development Notes</h4>
+                                        <p>Main character: Sarah - 28 years old, mysterious past...</p>
+                                        <div class="document-meta">
+                                            <span>650 words</span>
+                                            <span>1 day ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar - Right Side -->
+                    <div class="col-lg-4">
+                        <!-- Stats Cards -->
+                        <div class="row">
+                            <div class="col-md-6 col-lg-12">
+                                <div class="stat-card">
+                                    <div class="stat-icon stat-primary">📝</div>
+                                    <div class="stat-number">12</div>
+                                    <div class="stat-label">Documents</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-12">
+                                <div class="stat-card">
+                                    <div class="stat-icon stat-success">📚</div>
+                                    <div class="stat-number">3</div>
+                                    <div class="stat-label">Projects</div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-lg-12">
+                                <div class="stat-card">
+                                    <div class="stat-icon stat-warning">✍️</div>
+                                    <div class="stat-number">8,750</div>
+                                    <div class="stat-label">Words Written</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Editor Page -->
+    <div id="editor" class="page">
+        <div class="docs-editor-container">
+            <!-- Main Editor Area -->
+            <div class="docs-main-content">
+                <!-- Header -->
+                <div class="docs-header">
+                    <div class="docs-header-left">
+                        <div style="display: flex; align-items: center; gap: 16px;">
+                            <a href="#dashboard" class="docs-btn docs-btn-link" data-page="dashboard" title="Back to Dashboard">
+                                <i class="fas fa-arrow-left"></i>
+                            </a>
+                            <div class="docs-title-container">
+                                <input type="text" id="document-title" class="docs-title-input" 
+                                       value="Untitled Document" 
+                                       placeholder="Untitled Document"
+                                       aria-label="Document title"
+                                       title="Edit document title">
+                                <div class="docs-subtitle">Personal Document</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="docs-header-right">
+                        <div class="docs-save-status" id="save-status">
+                            <i class="fas fa-check-circle"></i>
+                            <span>All changes saved</span>
+                        </div>
+                        <div class="docs-actions">
+                            <button class="docs-btn docs-btn-secondary" onclick="shareDocument()">
+                                <i class="fas fa-share"></i>
+                                Share
+                            </button>
+                            <button class="docs-btn docs-btn-primary" onclick="saveDocument()">
+                                <i class="fas fa-save"></i>
+                                Save
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Editor Container -->
+                <div class="docs-editor-wrapper">
+                    <!-- Toolbar -->
+                    <div id="docs-toolbar" class="docs-toolbar">
+                        <!-- Undo/Redo -->
+                        <div class="toolbar-group">
+                            <button class="ql-undo" title="Undo">
+                                <i class="fas fa-undo"></i>
+                            </button>
+                            <button class="ql-redo" title="Redo">
+                                <i class="fas fa-redo"></i>
+                            </button>
+                        </div>
+
+                        <!-- Font -->
+                        <div class="toolbar-group">
+                            <select class="ql-font">
+                                <option value="serif" selected>Times New Roman</option>
+                                <option value="arial">Arial</option>
+                                <option value="monospace">Courier New</option>
+                                <option value="helvetica">Helvetica</option>
+                                <option value="georgia">Georgia</option>
+                            </select>
+                            <select class="ql-size">
+                                <option value="small">10pt</option>
+                                <option value="normal" selected>12pt (MLA)</option>
+                                <option value="large">14pt</option>
+                                <option value="huge">16pt</option>
+                            </select>
+                        </div>
+
+                        <!-- Formatting -->
+                        <div class="toolbar-group">
+                            <button class="ql-bold" title="Bold"></button>
+                            <button class="ql-italic" title="Italic"></button>
+                            <button class="ql-underline" title="Underline"></button>
+                            <button class="ql-strike" title="Strikethrough"></button>
+                        </div>
+
+                        <!-- Colors -->
+                        <div class="toolbar-group">
+                            <select class="ql-color">
+                                <option value="red"></option>
+                                <option value="green"></option>
+                                <option value="blue"></option>
+                                <option value="orange"></option>
+                                <option value="violet"></option>
+                                <option value="#d0d1d2"></option>
+                                <option selected></option>
+                            </select>
+                            <select class="ql-background">
+                                <option value="red"></option>
+                                <option value="green"></option>
+                                <option value="blue"></option>
+                                <option value="orange"></option>
+                                <option value="violet"></option>
+                                <option value="#d0d1d2"></option>
+                                <option selected></option>
+                            </select>
+                        </div>
+
+                        <!-- Alignment -->
+                        <div class="toolbar-group">
+                            <select class="ql-align">
+                                <option selected></option>
+                                <option value="center"></option>
+                                <option value="right"></option>
+                                <option value="justify"></option>
+                            </select>
+                        </div>
+
+                        <!-- Lists -->
+                        <div class="toolbar-group">
+                            <button class="ql-list" value="ordered" title="Numbered List"></button>
+                            <button class="ql-list" value="bullet" title="Bullet List"></button>
+                            <button class="ql-indent" value="-1" title="Decrease Indent"></button>
+                            <button class="ql-indent" value="+1" title="Increase Indent"></button>
+                        </div>
+
+                        <!-- Insert -->
+                        <div class="toolbar-group">
+                            <button class="ql-link" title="Insert Link"></button>
+                            <button class="ql-image" title="Insert Image"></button>
+                            <button class="ql-video" title="Insert Video"></button>
+                            <button class="ql-formula" title="Insert Formula"></button>
+                        </div>
+
+                        <!-- Extra -->
+                        <div class="toolbar-group">
+                            <button class="ql-blockquote" title="Blockquote"></button>
+                            <button class="ql-code-block" title="Code Block"></button>
+                            <select class="ql-header">
+                                <option value="1">Heading 1</option>
+                                <option value="2">Heading 2</option>
+                                <option value="3">Heading 3</option>
+                                <option selected>Normal</option>
+                            </select>
+                        </div>
+
+                        <!-- Clean -->
+                        <div class="toolbar-group">
+                            <button class="ql-clean" title="Remove Formatting"></button>
+                        </div>
+                    </div>
+
+                    <!-- Editor -->
+                    <div class="docs-editor-content">
+                        <div id="docs-editor" aria-label="Document editor" role="textbox" aria-multiline="true">
+                            <p>Start writing your document here...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Stats -->
+            <div class="docs-footer">
+                <div class="docs-stats">
+                    <span id="word-count">3 words</span>
+                    <span id="char-count">32 characters</span>
+                    <span id="page-count">Page 1</span>
+                </div>
+                <div class="docs-footer-right">
+                    <button class="docs-btn docs-btn-link" onclick="toggleFullscreen()">
+                        <i class="fas fa-expand"></i>
+                        Fullscreen
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Creativity Workshop Page -->
+    <div id="creativity" class="page">
+        <div class="workshop-container">
+            <div class="workshop-header">
+                <h1>✨ Creativity Workshop</h1>
+                <p>Your personal space for brainstorming, connecting ideas, and unleashing your creative potential</p>
+            </div>
+
+            <div class="workshop-grid">
+                <!-- Character Ideas Section -->
+                <div class="workshop-section">
+                    <div class="section-header">
+                        <div class="section-icon">👥</div>
+                        <h2 class="section-title">Character Sparks</h2>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <select class="idea-dropdown" id="character-dropdown" onchange="showSelectedIdea('character')">
+                            <option value="">Select a character spark...</option>
+                            <option value="reluctant-hero">The Reluctant Hero</option>
+                            <option value="memory-keeper">The Memory Keeper</option>
+                            <option value="time-librarian">The Time Librarian</option>
+                            <option value="shadow-photographer">The Shadow Photographer</option>
+                            <option value="dream-weaver">The Dream Weaver</option>
+                        </select>
+                        <button class="random-btn" onclick="selectRandomIdea('character')">🎲 Random</button>
+                    </div>
+                    <div class="selected-idea" id="character-display" style="display: none;">
+                        <div class="idea-content">
+                            <h4 id="character-title"></h4>
+                            <p id="character-description"></p>
+                            <button class="add-to-notes-btn" onclick="addCurrentToNotes('character')">Add to Notes</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plot Ideas Section -->
+                <div class="workshop-section">
+                    <div class="section-header">
+                        <div class="section-icon">📖</div>
+                        <h2 class="section-title">Plot Twists</h2>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <select class="idea-dropdown" id="plot-dropdown" onchange="showSelectedIdea('plot')">
+                            <option value="">Select a plot twist...</option>
+                            <option value="false-memory">The False Memory</option>
+                            <option value="reverse-timeline">The Reverse Timeline</option>
+                            <option value="parallel-lives">The Parallel Lives</option>
+                        </select>
+                        <button class="random-btn" onclick="selectRandomIdea('plot')">🎲 Random</button>
+                    </div>
+                    <div class="selected-idea" id="plot-display" style="display: none;">
+                        <div class="idea-content">
+                            <h4 id="plot-title"></h4>
+                            <p id="plot-description"></p>
+                            <button class="add-to-notes-btn" onclick="addCurrentToNotes('plot')">Add to Notes</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mystery Elements Section -->
+                <div class="workshop-section">
+                    <div class="section-header">
+                        <div class="section-icon">🔍</div>
+                        <h2 class="section-title">Mystery Elements</h2>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <select class="idea-dropdown" id="mystery-dropdown" onchange="showSelectedIdea('mystery')">
+                            <option value="">Select a mystery element...</option>
+                            <option value="locked-room">The Locked Room</option>
+                            <option value="shifting-message">The Shifting Message</option>
+                            <option value="echo-pattern">The Echo Pattern</option>
+                        </select>
+                        <button class="random-btn" onclick="selectRandomIdea('mystery')">🎲 Random</button>
+                    </div>
+                    <div class="selected-idea" id="mystery-display" style="display: none;">
+                        <div class="idea-content">
+                            <h4 id="mystery-title"></h4>
+                            <p id="mystery-description"></p>
+                            <button class="add-to-notes-btn" onclick="addCurrentToNotes('mystery')">Add to Notes</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Writing Prompts Section -->
+                <div class="workshop-section">
+                    <div class="section-header">
+                        <div class="section-icon">💡</div>
+                        <h2 class="section-title">Writing Prompts</h2>
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <select class="idea-dropdown" id="prompt-dropdown" onchange="showSelectedIdea('prompt')">
+                            <option value="">Select a writing prompt...</option>
+                            <option value="reverse-gravity">What if gravity worked backwards for one person?</option>
+                            <option value="last-bookstore">The last bookstore on Earth...</option>
+                            <option value="time-doors">Every door leads to a different decade</option>
+                        </select>
+                        <button class="random-btn" onclick="selectRandomIdea('prompt')">🎲 Random</button>
+                    </div>
+                    <div class="selected-idea" id="prompt-display" style="display: none;">
+                        <div class="idea-content">
+                            <h4 id="prompt-title"></h4>
+                            <p id="prompt-description"></p>
+                            <button class="add-to-notes-btn" onclick="addCurrentToNotes('prompt')">Add to Notes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Notes Section -->
+            <div class="quick-notes">
+                <div class="section-header">
+                    <div class="section-icon">📝</div>
+                    <h2 class="section-title">Your Creative Notebook</h2>
+                </div>
+                <div class="notes-grid">
+                    <textarea class="note-pad" id="creative-notes" placeholder="Jot down your ideas, connections, and random thoughts here... Let your creativity flow!
+
+Click on any idea above to add it to your notes. You can then expand, combine, or modify them as inspiration strikes.
+
+This is your space to:
+• Brainstorm character backstories
+• Develop plot connections
+• Note interesting dialogue snippets  
+• Capture fleeting creative thoughts
+• Plan story arcs and themes
+
+Remember: There are no bad ideas in brainstorming!"></textarea>
+                    
+                    <div class="ai-suggestions">
+                        <h3>AI Writing Assistant</h3>
+                        <button class="suggestion-btn" onclick="generatePlotIdea()">Generate Plot Idea</button>
+                        <button class="suggestion-btn" onclick="createCharacterProfile()">Create Character Profile</button>
+                        <button class="suggestion-btn" onclick="suggestConflict()">Suggest Conflict</button>
+                        <button class="suggestion-btn" onclick="analyzeNotes()">Analyze My Notes</button>
+                        
+                        <div id="ai-response" style="margin-top: 1rem; padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 8px; display: none;">
+                            <p id="ai-text"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+    <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

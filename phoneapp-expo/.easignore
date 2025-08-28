@@ -1,0 +1,41 @@
+# Ignore large JDK files
+src/services/Oracle_JDK-24.jdk/**
+
+# Standard ignores
+node_modules/**
+.expo/**
+.git/**
+ios/build/**
+ios/Pods/**
+android/app/build/**
+android/build/**
+android/.gradle/**
+
+# iOS Simulator builds  
+ios/DerivedData/**
+*.xcworkspace/*
+*.xcodeproj/*
+
+# Large binary files
+*.framework
+*.xcframework
+
+# IDE files
+.vscode/**
+.idea/**
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build artifacts
+*.apk
+*.ipa
+*.aab
+*.dSYM.zip
